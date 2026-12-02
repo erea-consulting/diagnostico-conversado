@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Diagnóstico conversado · EREA Consulting · Modelo</title>
+<meta name="description" content="Modelo interno del diagnóstico conversado de EREA Consulting.">
+<link rel="icon" href="assets/logo-erea.png">
+<style>
+:root{--field:#0D5E4B;--acc:#0D8B7D;--ui:#267058;--soft:#E6F2EE;--ink:#1A1A1A;--body:#333333;--mute:#666666;--line:#DBE4DD;--line2:#C4D1C7;--neg:#B4543A;--alert:#F4A833;--bg:#FFFFFF}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg)}
+body{font-family:Arial,Helvetica,sans-serif;color:var(--body);font-size:16px;line-height:1.5;min-height:100vh;display:flex;flex-direction:column}
+.hdr{border-bottom:3px solid var(--acc);background:var(--bg);position:sticky;top:0;z-index:20}
+.hdr .row{max-width:820px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:14px}
+.hdr img{height:34px;width:auto}
+.hdr .ttl{flex:1;min-width:0;text-align:right}
+.hdr .ttl b{display:block;color:var(--ink);font-size:14px}
+.hdr .ttl span{font-size:12px;color:var(--mute)}
+.prog{height:4px;background:var(--line)}
+.prog i{display:block;height:100%;width:0;background:var(--acc);transition:width .25s}
+.modelo{background:var(--alert);color:var(--ink);font-size:13px;text-align:center;padding:5px 12px}
+main{flex:1;width:100%;max-width:820px;margin:0 auto;padding:24px 16px 120px}
+.eyebrow{font-size:11px;letter-spacing:.22em;font-weight:bold;color:var(--acc);text-transform:uppercase;margin-bottom:6px}
+h1{font-size:28px;line-height:1.2;color:var(--ink);margin:0 0 8px}
+h2{font-size:22px;line-height:1.3;color:var(--ink);margin:0 0 6px}
+h2:after,h1:after{content:"";display:block;width:64px;height:3px;background:var(--acc);margin-top:12px}
+h3{font-size:17px;color:var(--ink);margin:22px 0 6px}
+p{margin:10px 0}
+.lead{font-size:17px}
+.box{background:var(--soft);border-left:4px solid var(--acc);padding:14px 18px;border-radius:3px;margin:18px 0;font-size:15px}
+.box.warn{border-left-color:var(--alert);background:#FDF4E1}
+.q{margin:26px 0 0;padding-top:18px;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0;padding-top:0}
+.q>.lbl{display:block;font-weight:bold;color:var(--ink);font-size:16px;margin-bottom:4px}
+.q>.sub{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ui);font-weight:bold;margin-bottom:4px}
+.q .help{font-size:13px;color:var(--mute);margin:0 0 10px}
+.q.bad>.lbl{color:var(--neg)}
+.opts{display:grid;gap:8px;margin-top:8px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line2);border-radius:3px;padding:12px 14px;cursor:pointer;background:#fff;min-height:48px}
+.opt:hover{background:var(--soft)}
+.opt input{width:20px;height:20px;flex:none;margin:1px 0 0;accent-color:var(--acc)}
+.opt.on{border-color:var(--acc);background:var(--soft)}
+input.txt{font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line2);border-radius:3px;background:#fff;color:var(--ink);width:100%}
+.nav{display:flex;gap:10px;justify-content:space-between;margin-top:30px}
+button.b{font:bold 16px Arial,Helvetica,sans-serif;border-radius:3px;padding:13px 22px;cursor:pointer;min-height:48px;border:1px solid var(--acc);background:var(--acc);color:#fff}
+button.b.sec{background:#fff;color:var(--ui);border-color:var(--line2)}
+button.b:disabled{opacity:.5;cursor:default}
+.err{color:var(--neg);font-size:14px;margin-top:12px;min-height:20px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.comp{border:1px solid var(--line);border-radius:3px;padding:12px 14px;margin:8px 0}
+.comp .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.comp b{color:var(--ink)}
+.comp .lvl{font-weight:bold;color:var(--ui);white-space:nowrap}
+.bar{height:6px;background:var(--line);border-radius:3px;margin:8px 0 4px}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:3px}
+.al{font-size:13px;color:var(--neg);margin-top:4px}
+.foot{font-size:12px;color:var(--mute);border-top:1px solid var(--line);padding:14px 16px;text-align:center}
+.guion li{margin:6px 0}
+@media (max-width:640px){.grid2{grid-template-columns:1fr}.opts.two{grid-template-columns:1fr}h1{font-size:24px}}
+@media print{.hdr,.nav,.modelo,elevenlabs-convai,#vozBox{display:none!important}main{padding-bottom:0}}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div class="row">
+    <img src="assets/logo-erea.png" alt="EREA Consulting Group">
+    <div class="ttl"><b>Diagnóstico conversado</b><span id="hdrPaso"></span></div>
+  </div>
+  <div class="prog"><i id="prog"></i></div>
+</div>
+<div class="modelo" id="modeloBar"></div>
+<main id="app"></main>
+<div class="foot">EREA Consulting Group · Modelo interno, no distribuir · <span id="ver"></span></div>
+
+<script>
+var DATA = {"version": "0.2", "fecha": "2026-12-02", "estado": "Componente 1 redactado el 30-nov y sin revisar por Roberto. Componentes 2 a 9: borrador de Claude, sin validar.", "niveles": ["Inicial", "En desarrollo", "Establecido", "Avanzado"], "perfil": [{"id": "rol", "q": "¿Cuál es su rol en la empresa?", "opts": ["Dueño o accionista", "Gerente general o CEO", "Director o gerente de área", "Otro"], "obligatoria": true}, {"id": "industria", "q": "¿En qué industria opera?", "opts": ["Supermercados y abarrotes", "Tiendas especializadas o por departamentos", "Farmacia o conveniencia", "Distribución o mayorista", "Consumo masivo (fabricante)", "Otra"], "obligatoria": true}, {"id": "tiendas", "q": "¿Opera tiendas o puntos de venta propios?", "ayuda": "Si no los opera, se omiten los componentes de Expansión y red y de Operación de tiendas.", "opts": ["No", "Sí, de 1 a 10", "Sí, de 11 a 50", "Sí, más de 50"], "obligatoria": true}, {"id": "taller", "q": "¿Tiene taller o servicio técnico propio?", "opts": ["No", "Sí"], "obligatoria": true}, {"id": "pais", "q": "¿En qué país está su operación principal?", "opts": ["Honduras", "Guatemala", "El Salvador", "Nicaragua", "Costa Rica", "Panamá", "Perú", "Otro"], "obligatoria": true}, {"id": "facturacion", "q": "Facturación anual aproximada, en dólares", "ayuda": "Opcional. Solo se usa para comparar con empresas de tamaño parecido.", "opts": ["Menos de 5 millones", "De 5 a 20 millones", "De 20 a 50 millones", "De 50 a 100 millones", "Más de 100 millones", "Prefiero no decirlo"], "obligatoria": false}, {"id": "crecimiento", "q": "¿Cómo cambiaron las ventas en el último año?", "ayuda": "Opcional.", "opts": ["Bajaron", "Se mantuvieron (más o menos 3 %)", "Crecieron hasta 10 %", "Crecieron más de 10 %", "Prefiero no decirlo"], "obligatoria": false}], "componentes": [{"id": "c1", "n": 1, "nombre": "Estrategia y gobierno", "corto": "Estrategia", "subs": ["Estrategia", "Gobierno corporativo y empresa familiar", "Ejecución y gestión del cambio"], "cerradas": [{"id": "c1q1", "sub": "Estrategia", "q": "¿Qué papel juega el plan estratégico en las decisiones del año?", "opts": ["No hay plan escrito; las prioridades están en la cabeza del dueño o del gerente general.", "Hay un plan escrito, pero el presupuesto y las decisiones del año se arman sin consultarlo.", "El plan se revisa al menos una vez al año y orienta el presupuesto.", "El plan define presupuesto, metas por área e incentivos, y se ajusta con una rutina fija."]}, {"id": "c1q2", "sub": "Estrategia", "q": "¿Cómo se decide una inversión grande (una apertura, un formato nuevo, un sistema)?", "opts": ["Por convicción del dueño o de la dirección, sin análisis escrito.", "Con un análisis cuando hay tiempo o cuando alguien lo pide.", "Siempre con un caso de negocio formal antes de aprobar.", "Con caso de negocio, escenarios, y revisión posterior de si la inversión rindió lo prometido."]}, {"id": "c1q3", "sub": "Gobierno corporativo y empresa familiar", "q": "¿Quién toma las decisiones mayores y con qué contrapeso?", "opts": ["El dueño o la familia deciden directamente; no hay directorio ni otra instancia formal.", "Existe un directorio o comité, pero se reúne poco o ratifica lo que ya se decidió.", "El directorio se reúne con agenda y periodicidad fijas, sin miembros externos ni reglas escritas entre familia y empresa.", "Hay directorio con miembros independientes, roles de propiedad y gerencia separados, y sucesión definida."]}, {"id": "c1q4", "sub": "Ejecución y gestión del cambio", "q": "Cuando se aprueba una iniciativa importante, ¿qué suele pasar seis meses después?", "opts": ["Se diluyó en la operación diaria.", "Avanzó solo donde alguien de la dirección la empujó personalmente.", "Tiene responsable y plan, pero el seguimiento es irregular.", "Tiene responsable, hitos, rutina de seguimiento, y consecuencias cuando no se cumple."]}], "abiertas": [{"id": "c1v1", "q": "¿Cuál es hoy el reto estratégico que más le preocupa, y qué han intentado para resolverlo?", "repregunta": "Pedir un ejemplo concreto del último año."}, {"id": "c1v2", "q": "Cuénteme de la última iniciativa importante que no salió como esperaban. ¿Qué pasó?", "repregunta": "En qué momento se dieron cuenta y qué harían distinto."}, {"id": "c1v3", "q": "Si el dueño o usted faltaran seis meses, ¿qué decisiones se quedarían detenidas?", "repregunta": "Quién las tomaría hoy y con qué información.", "condicion": "Solo si la pregunta de gobierno quedó en nivel 1 o 2."}]}, {"id": "c2", "n": 2, "nombre": "Comercial", "corto": "Comercial", "subs": ["Surtido y categorías", "Precio y promociones", "Proveedores y negociación", "Ventas y cliente"], "cerradas": [{"id": "c2q1", "sub": "Surtido y categorías", "q": "¿Cómo se decide qué productos entran y salen del surtido?", "opts": ["Entra lo que ofrece el proveedor o pide el vendedor; casi nada sale.", "Se revisa cuando sobra inventario o falta espacio.", "Hay una revisión periódica por categoría con venta y margen.", "Cada categoría tiene un rol, reglas de entrada y salida, y revisión con calendario fijo."]}, {"id": "c2q2", "sub": "Precio y promociones", "q": "¿Cómo se fijan los precios y las promociones?", "opts": ["Costo más un margen fijo; las promociones llegan cuando el proveedor las trae.", "Se mira a la competencia de vez en cuando y se ajusta.", "Hay política de precios por categoría y un calendario promocional.", "Hay política por categoría, se mide el resultado de cada promoción, y la que no rinde no se repite."]}, {"id": "c2q3", "sub": "Proveedores y negociación", "q": "¿Con qué información se llega a negociar con los proveedores principales?", "opts": ["Con lo que recuerda el comprador.", "Con ventas y compras del año, armadas para la ocasión.", "Con un expediente por proveedor: venta, margen completo e inventario.", "Con expediente, escenarios y objetivos; lo acordado se sigue durante el año."]}, {"id": "c2q4", "sub": "Ventas y cliente", "q": "¿Qué saben de sus clientes y cómo lo usan?", "opts": ["Se conoce la venta total; no se distingue quién compra.", "Se conoce a los clientes grandes por la experiencia del equipo.", "Hay segmentación con datos y metas distintas por segmento.", "Hay segmentación, medición periódica de satisfacción, y acciones por segmento con seguimiento."]}], "abiertas": [{"id": "c2v1", "q": "¿En qué categoría o línea siente que está dejando más dinero sobre la mesa, y por qué?", "repregunta": "Qué han intentado y qué pasó."}, {"id": "c2v2", "q": "Cuénteme la última negociación con un proveedor importante. ¿Cómo se prepararon y qué habrían querido tener a mano?", "repregunta": "Qué resultado obtuvieron frente a lo que buscaban."}]}, {"id": "c3", "n": 3, "nombre": "Digital", "corto": "Digital", "subs": ["Canales digitales y omnicanal", "Marketing digital"], "cerradas": [{"id": "c3q1", "sub": "Canales digitales y omnicanal", "q": "¿Qué papel tiene el canal digital en la venta?", "opts": ["Las redes sociales informan; no se vende ni se atiende por ahí.", "Se atiende por WhatsApp o redes, sin registro ni medición.", "Hay un canal digital con catálogo, pedidos y un responsable.", "Está integrado con inventario y tiendas; el cliente compra, recoge o recibe por cualquier vía."]}, {"id": "c3q2", "sub": "Canales digitales y omnicanal", "q": "¿Cómo saben cuánto vende lo digital?", "opts": ["No se mide.", "Se estima por lo que reporta quien atiende.", "La venta digital se mide y se separa por canal.", "Se mide venta, costo de conseguir cada cliente y contribución; con eso se decide el presupuesto."]}, {"id": "c3q3", "sub": "Marketing digital", "q": "¿Cómo se decide la inversión en marketing digital?", "opts": ["Se publica cuando hay tiempo o hay una promoción.", "Hay un presupuesto fijo que no depende de los resultados.", "Las campañas tienen objetivo y se mide alcance y contactos.", "Las campañas se miden hasta la venta; la que no convierte se corta."]}, {"id": "c3q4", "sub": "Marketing digital", "q": "¿Qué pasa con un contacto que llega por un canal digital?", "opts": ["Depende de quién lo vea.", "Se responde, pero no queda registro de si compró.", "Queda registrado y tiene un responsable de seguimiento.", "Queda registrado, se mide el tiempo de respuesta, y se cruza con ventas para saber quién compró."]}], "abiertas": [{"id": "c3v1", "q": "¿Qué esperaba del canal digital que todavía no ha pasado?", "repregunta": "A qué lo atribuye."}, {"id": "c3v2", "q": "¿Quién es hoy el dueño de lo digital en su empresa y qué decisiones puede tomar solo?", "repregunta": "Un ejemplo de una decisión reciente."}]}, {"id": "c4", "n": 4, "nombre": "Expansión y red de tiendas", "corto": "Expansión", "requiere": "tiendas", "subs": ["Ubicación", "Red existente", "Plan de expansión"], "cerradas": [{"id": "c4q1", "sub": "Ubicación", "q": "¿Cómo se elige la ubicación de una tienda nueva?", "opts": ["Por la oportunidad de un local o la intuición de la dirección.", "Con visita al sitio y comparación con tiendas parecidas.", "Con un estudio de población, competencia y venta esperada.", "Con un modelo de demanda por zona que incluye canibalización, y revisión posterior contra lo proyectado."]}, {"id": "c4q2", "sub": "Ubicación", "q": "¿Saben cuánta venta le quita una tienda nueva a las que ya existen?", "opts": ["No se estima.", "Se asume por cercanía.", "Se estima antes de abrir.", "Se estima antes y se mide después; alimenta la siguiente decisión."]}, {"id": "c4q3", "sub": "Red existente", "q": "¿Cómo se evalúan las tiendas que ya existen?", "opts": ["Por venta total.", "Por venta y utilidad de cada tienda.", "Por venta, utilidad y productividad por metro cuadrado, comparadas entre tiendas.", "Además, contra el potencial de su zona; hay plan para remodelar, reubicar o cerrar."]}, {"id": "c4q4", "sub": "Plan de expansión", "q": "¿Tienen un plan de expansión?", "opts": ["Se abre cuando aparece la oportunidad.", "Hay una meta de aperturas, sin zonas definidas.", "Hay un plan con zonas priorizadas y presupuesto.", "Hay un plan con zonas, formatos, secuencia y criterios para detenerse."]}], "abiertas": [{"id": "c4v1", "q": "Hábleme de la última apertura. ¿Cómo decidieron el lugar y cómo le ha ido frente a lo que esperaban?", "repregunta": "Qué harían distinto en la siguiente."}, {"id": "c4v2", "q": "¿Hay alguna tienda que hoy no abriría? ¿Por qué?", "repregunta": "Qué piensan hacer con ella."}]}, {"id": "c5", "n": 5, "nombre": "Operación de tiendas", "corto": "Operación", "requiere": "tiendas", "subs": ["Ejecución en punto de venta", "Productividad", "Servicio"], "cerradas": [{"id": "c5q1", "sub": "Ejecución en punto de venta", "q": "¿Cómo se asegura que todas las tiendas operen igual?", "opts": ["Cada gerente de tienda lo hace a su manera.", "Hay instrucciones, pero nadie verifica.", "Hay estándares escritos y visitas de supervisión.", "Hay estándares, listas de verificación con registro, y resultados comparados entre tiendas."]}, {"id": "c5q2", "sub": "Productividad", "q": "¿Cómo se define cuánto personal tiene cada tienda?", "opts": ["Con una plantilla fija heredada.", "Se ajusta cuando hay quejas o bajan las ventas.", "Según la venta de la tienda.", "Según el flujo por hora y día, con horarios que siguen la demanda."]}, {"id": "c5q3", "sub": "Servicio", "q": "¿Qué saben de la experiencia del cliente en tienda?", "opts": ["Lo que llega como queja.", "Los comentarios que recoge el gerente.", "Hay medición periódica por tienda.", "Hay medición por tienda con metas, y parte de la evaluación del gerente depende de ella."]}, {"id": "c5q4", "sub": "Ejecución en punto de venta", "q": "¿Cómo se controlan la merma y los faltantes en góndola?", "opts": ["Se conocen en el inventario anual.", "Se estiman, sin detalle por tienda ni por causa.", "Se miden por tienda con conteos periódicos.", "Se miden por tienda y por causa, con acciones y responsables."]}], "abiertas": [{"id": "c5v1", "q": "Si visitara hoy su mejor tienda y la que más le preocupa, ¿qué vería distinto?", "repregunta": "A qué se debe la diferencia."}, {"id": "c5v2", "q": "¿Qué es lo que más le cuesta lograr que pase igual en todas las tiendas?", "repregunta": "Qué han intentado."}]}, {"id": "c6", "n": 6, "nombre": "Supply chain y logística", "corto": "Supply chain", "subs": ["Planificación", "Red logística y distribución", "Almacén", "Taller o servicio técnico (si aplica)"], "cerradas": [{"id": "c6q1", "sub": "Planificación", "q": "¿Cómo se decide cuánto comprar?", "opts": ["Por la experiencia del comprador.", "Con el promedio de ventas pasadas en una hoja de cálculo.", "Con pronóstico por producto y mínimos y máximos.", "Con pronóstico que incluye estacionalidad y promociones, revisado con comercial en una rutina fija."]}, {"id": "c6q2", "sub": "Planificación", "q": "¿Qué saben de su inventario lento o sin movimiento?", "opts": ["Se nota cuando ya no cabe.", "Se conoce el total, sin detalle por producto.", "Está identificado por producto y antigüedad.", "Está identificado, con política de liquidación y metas de cobertura por categoría."]}, {"id": "c6q3", "sub": "Red logística y distribución", "q": "¿Cómo se diseñaron su red de distribución y sus rutas?", "opts": ["Crecieron sobre la marcha.", "Son rutas fijas heredadas.", "Rutas y frecuencias se revisan con costo y nivel de servicio.", "La red se evalúa de forma periódica: ubicación de bodegas, frecuencias y costo por entrega medidos."]}, {"id": "c6q4", "sub": "Almacén", "q": "¿Cómo opera el almacén?", "opts": ["Las ubicaciones están en la memoria del equipo; el sistema no coincide con lo físico.", "Hay ubicaciones definidas y un conteo anual.", "El sistema maneja ubicaciones y hay conteos cíclicos.", "Hay sistema de gestión de almacén (WMS), exactitud medida y productividad por operario."]}], "abiertas": [{"id": "c6v1", "q": "¿Dónde siente que tiene dinero detenido en la cadena: inventario, bodega o transporte?", "repregunta": "Cuánto cree que es y desde cuándo."}, {"id": "c6v2", "q": "Cuénteme la última vez que un producto importante se quedó en cero. ¿Qué pasó?", "repregunta": "Cómo se enteraron y cuánto tardó en resolverse."}, {"id": "c6v3", "q": "¿Cómo funciona hoy el taller o servicio técnico y qué tanto aporta al negocio?", "repregunta": "Qué le gustaría que fuera distinto.", "condicion": "Solo si la empresa tiene taller o servicio técnico propio."}]}, {"id": "c7", "n": 7, "nombre": "Datos y analytics", "corto": "Datos", "subs": ["Gobierno y calidad de datos", "Fuente única", "Uso en decisiones"], "cerradas": [{"id": "c7q1", "sub": "Fuente única", "q": "¿Las áreas trabajan sobre las mismas cifras?", "opts": ["Cada área tiene sus cifras y rara vez coinciden.", "Hay reportes centrales que conviven con hojas de cálculo paralelas.", "Hay una fuente única para los indicadores principales.", "Hay una fuente única con definiciones acordadas y responsables de calidad."]}, {"id": "c7q2", "sub": "Gobierno y calidad de datos", "q": "¿Quién responde por la calidad de los datos maestros (productos, clientes, proveedores)?", "opts": ["Nadie en particular.", "Sistemas corrige cuando alguien reclama.", "Hay un responsable por tipo de dato.", "Hay responsables, reglas para crear registros y revisiones periódicas."]}, {"id": "c7q3", "sub": "Uso en decisiones", "q": "¿Cómo llega la información a quien decide?", "opts": ["Se pide un reporte y llega días después.", "Con reportes periódicos en hoja de cálculo.", "Con tableros actualizados que el equipo consulta.", "Con tableros diarios y alertas; las reuniones se hacen sobre ellos."]}, {"id": "c7q4", "sub": "Uso en decisiones", "q": "¿Qué papel tienen los datos en las decisiones de abastecimiento y precio?", "opts": ["Se decide por experiencia; los datos llegan tarde.", "Hay reportes descriptivos que se consultan a veces.", "Hay indicadores que se usan de forma habitual.", "Hay modelos de demanda o de precio integrados a la operación."]}], "abiertas": [{"id": "c7v1", "q": "¿Qué pregunta de su negocio le gustaría poder responder hoy y no puede?", "repregunta": "Qué decisión depende de esa respuesta."}, {"id": "c7v2", "q": "¿En qué reunión se pierde más tiempo discutiendo cuál es la cifra correcta?", "repregunta": "Un ejemplo reciente."}]}, {"id": "c8", "n": 8, "nombre": "Inteligencia artificial", "corto": "IA", "subs": ["Uso", "Gobierno", "Preparación de datos", "Capacidades"], "cerradas": [{"id": "c8q1", "sub": "Uso", "q": "¿Cómo se usa hoy la inteligencia artificial en la empresa?", "opts": ["No se usa.", "Algunas personas la usan por su cuenta.", "Hay herramientas contratadas y casos de uso definidos por área.", "Hay procesos del negocio que corren con IA y se mide su resultado."]}, {"id": "c8q2", "sub": "Gobierno", "q": "¿Quién decide qué se hace con IA?", "opts": ["Nadie; no está en la agenda.", "Cada quien según su interés.", "Un responsable o un comité con prioridades.", "Un responsable con presupuesto y reglas de uso de la información."]}, {"id": "c8q3", "sub": "Preparación de datos", "q": "¿Qué tan listos están sus datos para usarse con IA?", "opts": ["Dispersos en archivos y sistemas sin conexión.", "En sistemas, con problemas de calidad conocidos.", "Ordenados y accesibles para los temas principales.", "Ordenados, documentados y con permisos definidos."]}, {"id": "c8q4", "sub": "Capacidades", "q": "¿Qué sabe el equipo sobre IA?", "opts": ["Poco o nada.", "Cada persona aprende por su cuenta.", "Hay capacitación para los equipos clave.", "Hay formación continua y casos compartidos entre áreas."]}], "abiertas": [{"id": "c8v1", "q": "Si mañana pudiera delegarle a una IA una tarea de su empresa, ¿cuál sería?", "repregunta": "Qué lo ha detenido hasta ahora."}, {"id": "c8v2", "q": "¿Qué le preocupa de usar IA en su negocio?", "repregunta": "Un caso concreto que tenga en mente."}]}, {"id": "c9", "n": 9, "nombre": "Habilitadores", "corto": "Habilitadores", "subs": ["Finanzas y control de gestión", "Personas y organización", "Tecnología"], "cerradas": [{"id": "c9q1", "sub": "Finanzas y control de gestión", "q": "¿Con qué rapidez y detalle conocen sus resultados?", "opts": ["Los estados financieros llegan varios meses después y sirven para impuestos.", "Hay cierre mensual, tardío y solo del total de la empresa.", "Hay cierre mensual a tiempo, por tienda o por línea.", "Hay cierre a tiempo, presupuesto contra real por responsable y flujo de caja proyectado."]}, {"id": "c9q2", "sub": "Finanzas y control de gestión", "q": "¿Cómo se usa el presupuesto?", "opts": ["No hay presupuesto.", "Se arma una vez al año y no se revisa.", "Se revisa cada mes contra lo real.", "Se revisa cada mes con explicación por partida y decisiones registradas."]}, {"id": "c9q3", "sub": "Personas y organización", "q": "¿Cómo se gestionan las posiciones clave?", "opts": ["Hay rotación alta y vacantes en puestos críticos.", "El equipo es estable, sin evaluación ni plan de relevo.", "Hay evaluación de desempeño y capacitación periódica.", "Hay perfiles por puesto, evaluación, relevos previstos e incentivos ligados a resultados."]}, {"id": "c9q4", "sub": "Tecnología", "q": "¿Qué tan bien soportan los sistemas la operación?", "opts": ["Son sistemas separados y hay mucho trabajo manual entre ellos.", "Hay un sistema central que no cubre áreas importantes.", "Hay un sistema integrado para las áreas principales.", "Está integrado, con plan de inversión y responsable de continuidad."]}], "abiertas": [{"id": "c9v1", "q": "¿Qué número de su negocio le gustaría conocer antes de lo que hoy lo conoce?", "repregunta": "Qué decisión tomaría distinto."}, {"id": "c9v2", "q": "¿En qué puesto, si la persona se fuera mañana, tendría el reto más grande?", "repregunta": "Qué han hecho para prepararse."}]}]};
+var CONFIG = {
+  endpoint: "https://script.google.com/macros/s/AKfycby9aLjV-yihlPc2nM5maIA2ZLlmRyiFQDA3xTxhzYzAQA32qfdR2jUMUyF1ERq5Aeho/exec",
+  agentId: "agent_2001m8sxsad2ejcbpj40jhc7b3qa",
+  encuesta: 'diagnostico-conversado',
+  storeKey: 'erea-diagnostico-conversado-v1',
+  queueKey: 'erea-diagnostico-conversado-cola-v1',
+  maxPreguntasVoz: 5,
+  componentesVoz: 3
+};
+(function(){
+  'use strict';
+  var DEMO = !CONFIG.endpoint;
+  var app = document.getElementById('app');
+  var st = load() || {id: nuevoId(), inicio: new Date().toISOString(), paso: 0, perfil: {}, r: {}, contacto: {}, enviado: false, folio: ''};
+  document.getElementById('ver').textContent = 'v' + DATA.version + ' · ' + DATA.fecha;
+  document.getElementById('modeloBar').textContent = 'Modelo de trabajo' + (DEMO ? ' · modo demostración: las respuestas no se guardan' : '') + ' · preguntas en borrador';
+
+  function nuevoId(){ return 'dgn-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2,8); }
+  function save(){ try{ localStorage.setItem(CONFIG.storeKey, JSON.stringify(st)); }catch(e){} }
+  function load(){ try{ var s = localStorage.getItem(CONFIG.storeKey); return s ? JSON.parse(s) : null; }catch(e){ return null; } }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+
+  function tieneTiendas(){ return st.perfil.tiendas && st.perfil.tiendas !== 'No'; }
+  function tieneTaller(){ return st.perfil.taller === 'Sí'; }
+  function comps(){ return DATA.componentes.filter(function(c){ return c.requiere !== 'tiendas' || tieneTiendas(); }); }
+  // pasos: 0 intro, 1 perfil, 2..n componentes, luego contacto, luego resultado
+  function pasos(){ var p = ['intro','perfil']; comps().forEach(function(c){ p.push(c.id); }); p.push('contacto'); p.push('resultado'); return p; }
+
+  function nivelDe(x){ return x < 1.75 ? 0 : x < 2.5 ? 1 : x < 3.25 ? 2 : 3; }
+  function calcular(){
+    return comps().map(function(c){
+      var vals = c.cerradas.map(function(q){ return st.r[q.id] || 0; });
+      var prom = vals.reduce(function(a,b){ return a+b; }, 0) / vals.length;
+      var alertas = [];
+      c.cerradas.forEach(function(q){ var v = st.r[q.id] || 0; if (v === 1 || v <= prom - 1){ if (alertas.indexOf(q.sub) < 0) alertas.push(q.sub); } });
+      return {id: c.id, n: c.n, nombre: c.nombre, corto: c.corto, prom: Math.round(prom*100)/100, nivel: DATA.niveles[nivelDe(prom)], alertas: alertas};
+    });
+  }
+  function guion(res){
+    var orden = res.slice().sort(function(a,b){ return a.prom - b.prom || a.n - b.n; }).slice(0, CONFIG.componentesVoz);
+    var out = [];
+    orden.forEach(function(r){
+      var c = DATA.componentes.filter(function(x){ return x.id === r.id; })[0];
+      c.abiertas.forEach(function(a){
+        if (out.length >= CONFIG.maxPreguntasVoz) return;
+        if (a.id === 'c1v3' && (st.r.c1q3 || 0) > 2) return;
+        if (a.id === 'c6v3' && !tieneTaller()) return;
+        out.push({comp: c.nombre, q: a.q, re: a.repregunta});
+      });
+    });
+    return out;
+  }
+
+  function render(){
+    var P = pasos(); if (st.paso >= P.length) st.paso = P.length - 1;
+    var id = P[st.paso];
+    document.getElementById('prog').style.width = Math.round(100 * st.paso / (P.length - 1)) + '%';
+    document.getElementById('hdrPaso').textContent = (id === 'intro' || id === 'resultado') ? '' : 'Paso ' + st.paso + ' de ' + (P.length - 2);
+    if (id === 'intro') return vIntro();
+    if (id === 'perfil') return vPerfil();
+    if (id === 'contacto') return vContacto();
+    if (id === 'resultado') return vResultado();
+    return vComp(DATA.componentes.filter(function(c){ return c.id === id; })[0]);
+  }
+  function ir(d){ st.paso += d; save(); render(); window.scrollTo(0,0); }
+  function nav(atras, sig, etiqueta){
+    return '<div class="err" id="err"></div><div class="nav">' + (atras ? '<button class="b sec" id="bAtras">Anterior</button>' : '<span></span>') + '<button class="b" id="bSig">' + (etiqueta || 'Siguiente') + '</button></div>';
+  }
+  function bind(valida){
+    var a = document.getElementById('bAtras'); if (a) a.onclick = function(){ ir(-1); };
+    document.getElementById('bSig').onclick = function(){
+      var m = valida ? valida() : '';
+      if (m){ document.getElementById('err').textContent = m; return; }
+      ir(1);
+    };
+  }
+  function opciones(name, opts, valor, dos){
+    return '<div class="opts' + (dos ? ' two' : '') + '">' + opts.map(function(o, i){
+      var v = (typeof valor === 'number') ? (i + 1) : o; var on = valor === v;
+      return '<label class="opt' + (on ? ' on' : '') + '"><input type="radio" name="' + name + '" value="' + esc(v) + '"' + (on ? ' checked' : '') + '><span>' + esc(o) + '</span></label>';
+    }).join('') + '</div>';
+  }
+  function marcar(cont){
+    cont.querySelectorAll('input[type=radio]').forEach(function(inp){
+      inp.onchange = function(){
+        cont.querySelectorAll('input[name="' + inp.name + '"]').forEach(function(x){ x.parentNode.classList.toggle('on', x.checked); });
+        inp.dispatchEvent(new CustomEvent('elegido', {bubbles: true}));
+      };
+    });
+  }
+
+  function vIntro(){
+    var n = DATA.componentes.length;
+    app.innerHTML = '<div class="eyebrow">Diagnóstico conversado</div><h1>¿Qué tan preparada está su empresa para crecer con rentabilidad?</h1>' +
+      '<p class="lead">Un cuestionario de ' + n + ' componentes del negocio y, al final, una conversación breve por voz con un asistente de inteligencia artificial de EREA.</p>' +
+      '<div class="box"><b>Cómo funciona</b><br>1. Responde preguntas cerradas sobre su empresa: unos 8 a 10 minutos.<br>2. Ve su lectura por componente.<br>3. Si quiere, conversa unos 6 minutos sobre los temas donde su empresa tiene más por ganar.</div>' +
+      '<p>Sus respuestas son confidenciales. El asistente de voz es una inteligencia artificial y la conversación se graba.</p>' +
+      '<div class="nav"><span></span><button class="b" id="bSig">Comenzar</button></div>';
+    document.getElementById('bSig').onclick = function(){ ir(1); };
+  }
+  function vPerfil(){
+    app.innerHTML = '<div class="eyebrow">Su operación</div><h2>Cuéntenos de su empresa</h2>' + DATA.perfil.map(function(p){
+      return '<div class="q" data-id="' + p.id + '"><span class="lbl">' + esc(p.q) + (p.obligatoria ? '' : ' <span style="font-weight:normal;color:#666">(opcional)</span>') + '</span>' + (p.ayuda ? '<p class="help">' + esc(p.ayuda) + '</p>' : '') + opciones('p_' + p.id, p.opts, st.perfil[p.id] || '', p.opts.length > 4) + '</div>';
+    }).join('') + nav(true, true);
+    marcar(app);
+    bind(function(){
+      var falta = DATA.perfil.filter(function(p){ return p.obligatoria && !st.perfil[p.id]; });
+      if (falta.length) return 'Falta responder: ' + falta.map(function(p){ return p.q; }).join(' · ');
+      return '';
+    });
+  }
+  function vComp(c){
+    var lista = comps(); var pos = lista.map(function(x){ return x.id; }).indexOf(c.id) + 1;
+    app.innerHTML = '<div class="eyebrow">Componente ' + pos + ' de ' + lista.length + '</div><h2>' + esc(c.nombre) + '</h2>' +
+      '<p class="help" style="font-size:14px;color:#666">Elija la opción que mejor describe lo que pasa hoy en su empresa, no lo que debería pasar.</p>' +
+      c.cerradas.map(function(q){
+        return '<div class="q" data-id="' + q.id + '"><div class="sub">' + esc(q.sub) + '</div><span class="lbl">' + esc(q.q) + '</span>' + opciones(q.id, q.opts, st.r[q.id] || 0) + '</div>';
+      }).join('') + nav(true, true);
+    marcar(app);
+    bind(function(){
+      var falta = c.cerradas.filter(function(q){ return !st.r[q.id]; });
+      if (falta.length) return 'Faltan ' + falta.length + ' preguntas por responder en esta página.';
+      return '';
+    });
+  }
+  function vContacto(){
+    var k = st.contacto;
+    app.innerHTML = '<div class="eyebrow">Último paso</div><h2>¿A nombre de quién preparamos la lectura?</h2>' +
+      '<p>Su nombre lo usa el asistente de voz para dirigirse a usted. El correo es opcional: si lo deja, un socio de EREA puede escribirle sobre su lectura.</p>' +
+      '<div class="q"><span class="lbl">Nombre</span><input class="txt" id="kNombre" value="' + esc(k.nombre) + '" autocomplete="name"></div>' +
+      '<div class="q"><span class="lbl">Empresa</span><input class="txt" id="kEmpresa" value="' + esc(k.empresa) + '" autocomplete="organization"></div>' +
+      '<div class="q"><span class="lbl">Correo corporativo <span style="font-weight:normal;color:#666">(opcional)</span></span><input class="txt" id="kCorreo" type="email" value="' + esc(k.correo) + '" autocomplete="email"></div>' +
+      nav(true, true, 'Ver mi lectura');
+    bind(function(){
+      k.nombre = document.getElementById('kNombre').value.trim(); k.empresa = document.getElementById('kEmpresa').value.trim(); k.correo = document.getElementById('kCorreo').value.trim();
+      save();
+      if (!k.nombre) return 'Escriba su nombre.';
+      if (!k.empresa) return 'Escriba el nombre de su empresa.';
+      if (k.correo && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(k.correo)) return 'Revise el correo.';
+      return '';
+    });
+  }
+
+  function radar(res){
+    var n = res.length, cx = 210, cy = 200, R = 140, s = '';
+    function pt(i, v){ var a = -Math.PI/2 + 2*Math.PI*i/n; return [cx + R*(v/4)*Math.cos(a), cy + R*(v/4)*Math.sin(a)]; }
+    for (var k = 1; k <= 4; k++){ s += '<polygon points="' + res.map(function(_, i){ return pt(i,k).map(function(x){ return x.toFixed(1); }).join(','); }).join(' ') + '" fill="none" stroke="#DBE4DD" stroke-width="1"/>'; }
+    res.forEach(function(r, i){
+      var e = pt(i,4), l = pt(i,4.75);
+      s += '<line x1="' + cx + '" y1="' + cy + '" x2="' + e[0].toFixed(1) + '" y2="' + e[1].toFixed(1) + '" stroke="#DBE4DD"/>';
+      var anc = Math.abs(l[0]-cx) < 12 ? 'middle' : (l[0] > cx ? 'start' : 'end');
+      s += '<text x="' + l[0].toFixed(1) + '" y="' + (l[1]+4).toFixed(1) + '" text-anchor="' + anc + '" font-size="12" fill="#1A1A1A">' + esc(r.corto) + '</text>';
+    });
+    s += '<polygon points="' + res.map(function(r, i){ return pt(i, r.prom).map(function(x){ return x.toFixed(1); }).join(','); }).join(' ') + '" fill="rgba(13,139,125,.18)" stroke="#0D8B7D" stroke-width="2.5"/>';
+    res.forEach(function(r, i){ var p = pt(i, r.prom); s += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="4" fill="#0D8B7D"/>'; });
+    return '<svg viewBox="0 0 420 400" width="100%" role="img" aria-label="Radar por componente">' + s + '</svg>';
+  }
+
+  function payload(res, g){
+    return {submissionId: st.id, encuesta: CONFIG.encuesta, version: DATA.version, inicio: st.inicio, fin: new Date().toISOString(),
+      contacto: st.contacto, perfil: st.perfil, respuestas: st.r,
+      puntajes: res.map(function(r){ return {id: r.id, nombre: r.nombre, promedio: r.prom, nivel: r.nivel, alertas: r.alertas}; }),
+      guionVoz: g.map(function(x){ return x.comp + ': ' + x.q; }), agente: CONFIG.agentId, ua: navigator.userAgent};
+  }
+  function enviar(p){
+    if (DEMO) return Promise.resolve({ok: true, folio: 'DEMO-' + p.submissionId.slice(-5).toUpperCase(), demo: true});
+    return fetch(CONFIG.endpoint, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(p), redirect: 'follow'}).then(function(r){ return r.json(); });
+  }
+
+  function vResultado(){
+    var res = calcular(), g = guion(res);
+    var total = res.reduce(function(a, r){ return a + r.prom; }, 0) / res.length;
+    var debiles = res.slice().sort(function(a,b){ return a.prom - b.prom || a.n - b.n; }).slice(0, CONFIG.componentesVoz);
+    app.innerHTML = '<div class="eyebrow">Su lectura</div><h1>' + esc(st.contacto.empresa) + ': lectura por componente</h1>' +
+      '<p class="lead">Promedio general: <b>' + total.toFixed(1) + ' de 4</b> (' + DATA.niveles[nivelDe(total)] + '). Donde su empresa tiene más por ganar: <b>' + debiles.map(function(d){ return esc(d.nombre); }).join(', ') + '</b>.</p>' +
+      '<div class="box warn"><b>Modelo.</b> Esta lectura no incluye todavía la referencia de mercado de EREA ni recomendaciones: ambas están por definir. Los cortes de nivel son provisionales.</div>' +
+      '<div class="grid2"><div>' + radar(res) + '</div><div>' + res.map(function(r){
+        return '<div class="comp"><div class="top"><b>' + r.n + '. ' + esc(r.nombre) + '</b><span class="lvl">' + r.prom.toFixed(1) + ' · ' + r.nivel + '</span></div><div class="bar"><i style="width:' + (r.prom/4*100).toFixed(0) + '%"></i></div>' +
+          (r.alertas.length ? '<div class="al">Por debajo del resto del componente: ' + r.alertas.map(esc).join(', ') + '</div>' : '') + '</div>';
+      }).join('') + '</div></div>' +
+      '<div id="estado" class="box">Guardando sus respuestas…</div>' +
+      '<div id="vozBox"><h3>Converse sobre sus respuestas</h3>' +
+      '<p>El asistente le hará ' + g.length + ' preguntas abiertas sobre ' + debiles.map(function(d){ return esc(d.nombre); }).join(', ') + '. Dura unos 6 minutos y se corta sola a los 7. Use el botón «Conversar sobre mis respuestas», abajo a la derecha.</p>' +
+      '<details><summary>Ver las preguntas que hará el asistente</summary><ol class="guion">' + g.map(function(x){ return '<li><b>' + esc(x.comp) + ':</b> ' + esc(x.q) + '</li>'; }).join('') + '</ol></details></div>' +
+      '<div class="nav"><button class="b sec" id="bAtras">Anterior</button><span><button class="b sec" id="bPrint">Imprimir o guardar PDF</button> <button class="b sec" id="bNuevo">Empezar de nuevo</button></span></div>';
+    document.getElementById('bAtras').onclick = function(){ quitarWidget(); ir(-1); };
+    document.getElementById('bPrint').onclick = function(){ window.print(); };
+    document.getElementById('bNuevo').onclick = function(){ if (!window.__sinConfirmar && !confirmar()) return; quitarWidget(); try{ localStorage.removeItem(CONFIG.storeKey); }catch(e){} st = {id: nuevoId(), inicio: new Date().toISOString(), paso: 0, perfil: {}, r: {}, contacto: {}, enviado: false, folio: ''}; render(); };
+    var p = payload(res, g); window.__ultimoPayload = p;
+    var estado = document.getElementById('estado');
+    enviar(p).then(function(j){
+      if (j && j.ok){ st.enviado = true; st.folio = j.folio || ''; save(); estado.innerHTML = (j.demo ? '<b>Modo demostración:</b> nada se guardó. ' : 'Respuestas guardadas. ') + 'Folio: <b>' + esc(st.folio) + '</b>'; }
+      else { estado.className = 'box warn'; estado.textContent = 'No se pudieron guardar las respuestas' + (j && j.error ? ': ' + j.error : '') + '. Su lectura sigue visible en esta página.'; }
+      ponerWidget(res, g);
+    }).catch(function(){ estado.className = 'box warn'; estado.textContent = 'Sin conexión con el servidor: las respuestas no se guardaron. Su lectura sigue visible en esta página.'; ponerWidget(res, g); });
+  }
+  function confirmar(){ return window.confirm('Se borran sus respuestas de este navegador. ¿Continuar?'); }
+
+  function quitarWidget(){ var w = document.querySelector('elevenlabs-convai'); if (w) w.remove(); }
+  function ponerWidget(res, g){
+    quitarWidget();
+    if (!CONFIG.agentId) return;
+    var vars = {
+      nombre: st.contacto.nombre, empresa: st.contacto.empresa, industria: st.perfil.industria || 'no indicada', folio: st.folio || st.id,
+      resumen: res.map(function(r){ return r.n + '. ' + r.nombre + ': ' + r.prom.toFixed(1) + ' de 4 (' + r.nivel + ')' + (r.alertas.length ? '; más bajo en ' + r.alertas.join(', ') : ''); }).join('\n'),
+      guion: g.map(function(x, i){ return (i+1) + '. [' + x.comp + '] ' + x.q + ' — Repregunta permitida: ' + x.re; }).join('\n')
+    };
+    window.__varsVoz = vars;
+    var w = document.createElement('elevenlabs-convai');
+    w.setAttribute('agent-id', CONFIG.agentId);
+    w.setAttribute('dynamic-variables', JSON.stringify(vars));
+    document.body.appendChild(w);
+    if (!document.getElementById('elScript')){
+      var s = document.createElement('script'); s.id = 'elScript'; s.src = 'https://unpkg.com/@elevenlabs/convai-widget-embed'; s.async = true; s.type = 'text/javascript'; document.body.appendChild(s);
+    }
+  }
+  app.addEventListener('elegido', function(e){
+    var n = e.target.name;
+    if (n.indexOf('p_') === 0) st.perfil[n.slice(2)] = e.target.value; else st.r[n] = parseInt(e.target.value, 10);
+    save();
+  });
+  render();
+})();
+</script>
+</body>
+</html>
