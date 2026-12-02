@@ -276,7 +276,7 @@ var CONFIG = {
       '<div id="estado" class="box">Guardando sus respuestas…</div>' +
       '<div id="vozBox"><h3>Converse sobre sus respuestas</h3>' +
       '<p>El asistente conversará con usted sobre ' + g.length + ' temas de ' + debiles.map(function(d){ return esc(d.nombre); }).join(', ') + '.</p>' +
-      '<div class="box"><b>Tiene hasta ' + Math.round(CONFIG.vozMaxSeg/60) + ' minutos.</b> Al iniciar verá un reloj con el tiempo que queda. El asistente empieza a cerrar hacia el minuto ' + Math.round(CONFIG.vozCierreSeg/60) + ' y la conversación termina al llegar al minuto ' + Math.round(CONFIG.vozMaxSeg/60) + '. Lo que diga se guarda mientras conversa. Para empezar use el botón «Conversar sobre mis respuestas», abajo a la derecha.</div>' +
+      '<div class="box"><b>Tiene hasta ' + Math.round(CONFIG.vozMaxSeg/60) + ' minutos.</b> Al iniciar verá un reloj con el tiempo que queda. El asistente empieza a cerrar hacia el minuto ' + Math.round(CONFIG.vozCierreSeg/60) + ' y la conversación termina al llegar al minuto ' + Math.round(CONFIG.vozMaxSeg/60) + '. Lo que diga se guarda mientras conversa. Para empezar use el botón «Iniciar conversación», abajo a la derecha.</div>' +
       '<details><summary>Ver los temas que tocará el asistente</summary><ol class="guion">' + g.map(function(x){ return '<li><b>' + esc(x.comp) + ':</b> ' + esc(x.q) + '</li>'; }).join('') + '</ol></details>' +
       '<p><button class="b sec" id="bSinVoz">Terminar sin conversar</button></p></div>' +
       '<div class="nav"><button class="b sec" id="bAtras">Anterior</button><span><button class="b sec" id="bPrint">Imprimir o guardar PDF</button> <button class="b sec" id="bNuevo">Empezar de nuevo</button></span></div>';
