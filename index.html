@@ -113,8 +113,8 @@ var CONFIG = {
   queueKey: 'erea-diagnostico-conversado-cola-v1',
   maxPreguntasVoz: 4,
   componentesVoz: 3,
-  vozCierreSeg: 480,
-  vozMaxSeg: 600,
+  vozCierreSeg: 600,
+  vozMaxSeg: 720,
   vozCierreAutoSeg: 25
 };
 (function(){
@@ -287,7 +287,7 @@ var CONFIG = {
     var av = DATA.aviso_privacidad;
     app.innerHTML = '<div class="eyebrow">Diagnóstico conversado</div><h1>¿Qué tan preparada está su empresa para crecer con rentabilidad?</h1>' +
       '<p class="lead">Un cuestionario sobre 9 temas del negocio y, al final, una conversación breve por voz con un asistente de inteligencia artificial de EREA.</p>' +
-      '<div class="box"><b>Cómo funciona</b><br>1. Responde preguntas cerradas sobre su empresa.<br>2. Ve su lectura por tema.<br>3. Si quiere, conversa hasta 10 minutos sobre los temas donde su empresa tiene más por ganar.</div>' +
+      '<div class="box"><b>Cómo funciona</b><br>1. Responde preguntas cerradas sobre su empresa.<br>2. Ve su lectura por tema.<br>3. Si quiere, conversa hasta 12 minutos sobre los temas donde su empresa tiene más por ganar.</div>' +
       '<h3>Antes de responder</h3><ul class="inst">' + DATA.instrucciones_al_encuestado.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
       '<h3>Aviso de privacidad</h3><p>' + esc(av.corto) + '</p>' +
       '<details><summary>Leer el aviso completo</summary><ul class="inst">' + av.completo.map(function(x){ return '<li><b>' + esc(x[0]) + '.</b> ' + esc(x[1]) + '</li>'; }).join('') + '</ul></details>' +
