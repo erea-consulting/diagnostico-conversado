@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>BOMOHSA · Asesor virtual de pozo · Demo</title>
+<style>
+:root{--field:#0D5E4B;--acc:#0D8B7D;--ui:#267058;--soft:#E6F2EE;--ink:#1A1A1A;--body:#333;--mute:#666;--line:#DBE4DD;--line2:#C4D1C7;--neg:#B4543A;--alert:#F4A833;--bg:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--body);background:#F6F8F7;font-size:15px}
+.hdr{background:var(--field);color:#fff;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.hdr h1{margin:0;font-size:20px}
+.hdr .sub{font-size:13px;opacity:.85}
+.hdr img{height:26px;background:#fff;border-radius:4px;padding:3px 6px}
+.banner{background:#FFF7E6;border-bottom:1px solid #F1DDB0;color:#6B4E10;font-size:13px;padding:8px 24px}
+main{max-width:1280px;margin:0 auto;padding:18px 24px 120px;display:grid;grid-template-columns:360px 1fr;gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.card h2{margin:0 0 10px;font-size:15px;color:var(--field);text-transform:uppercase;letter-spacing:.04em;display:flex;justify-content:space-between;align-items:center}
+.col{display:flex;flex-direction:column;gap:18px}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:6px 10px;font-size:14px}
+.kv dt{color:var(--mute)}
+.kv dd{margin:0;color:var(--ink);min-height:18px}
+.kv dd.vacio{color:#B0B8B3}
+.kv dd.nuevo{animation:flash 1.6s ease}
+@keyframes flash{0%{background:#FFF1C2}100%{background:transparent}}
+.reco{margin-top:10px;padding:10px 12px;background:var(--soft);border-left:4px solid var(--acc);border-radius:4px;color:var(--ink);font-size:14px;display:none}
+.supu{margin-top:8px;font-size:13px;color:#8A5A00;display:none}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:bold;color:var(--mute);border-bottom:2px solid var(--line2);padding:6px 8px;white-space:nowrap}
+th.n,td.n{text-align:right}
+td{border-bottom:1px solid var(--line);padding:7px 8px;vertical-align:top}
+tr.nuevo td{animation:flash 1.6s ease}
+.tag{font-size:11px;padding:2px 6px;border-radius:10px;white-space:nowrap}
+.tag.principal{background:var(--field);color:#fff}
+.tag.complemento{background:var(--soft);color:var(--field)}
+.motivo{display:block;font-size:12px;color:var(--mute);margin-top:2px}
+.cod{display:block;font-family:Consolas,monospace;font-size:11px;color:var(--mute)}
+.vacia{color:#9AA39E;text-align:center;padding:28px 0}
+.tot{margin-top:10px;display:grid;grid-template-columns:1fr 160px;gap:4px 12px;font-size:14px;justify-items:end}
+.tot .l{justify-self:start;color:var(--mute)}
+.tot .fin{font-size:18px;font-weight:bold;color:var(--field)}
+.tot .desc{color:var(--neg)}
+.estado{display:none;margin-top:12px;border-top:1px solid var(--line);padding-top:10px;font-size:14px}
+.estado b{color:var(--ink)}
+.pill{display:inline-block;background:var(--field);color:#fff;border-radius:12px;padding:2px 10px;font-size:13px}
+.alerta{color:#8A5A00}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;font-size:13px;border:1px solid var(--ui);background:#fff;color:var(--ui);border-radius:6px;padding:6px 12px;cursor:pointer}
+button.prim{background:var(--ui);color:#fff}
+button:disabled{opacity:.5;cursor:default}
+.log{max-height:300px;overflow:auto;font-size:13px;display:flex;flex-direction:column;gap:6px}
+.msg{padding:6px 10px;border-radius:8px;max-width:92%;line-height:1.35}
+.msg.a{background:var(--soft);align-self:flex-start}
+.msg.c{background:#EEF0F5;align-self:flex-end}
+.inicio{font-size:14px;line-height:1.45}
+.inicio ol{padding-left:18px;margin:6px 0}
+.pie{font-size:12px;color:var(--mute);margin-top:6px}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+@media print{.hdr .sub,.banner,.btns,elevenlabs-convai,#cardConv,#cardInicio{display:none!important}body{background:#fff}main{grid-template-columns:1fr;padding:0}.card{border:none}}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div><h1>BOMOHSA · Asesor virtual de pozo</h1><div class="sub">Converse por voz o por texto: el asesor descubre su necesidad, le recomienda la solución y arma su precotización en pantalla.</div></div>
+  <img src="../assets/logo-erea.png" alt="EREA Consulting">
+</div>
+<div class="banner">Demostración preparada por EREA Consulting para BOMOHSA. Precios de lista de referencia (facturación abr–sep 2026) y datos de clientes ficticios. No es una oferta comercial.</div>
+<main>
+  <div class="col">
+    <div class="card" id="cardInicio">
+      <h2>Cómo funciona</h2>
+      <div class="inicio">
+        <ol>
+          <li>Pulse el botón del asesor virtual (abajo a la derecha) y permita el micrófono, o escriba.</li>
+          <li>Cuéntele qué le pasa con su pozo. Él le hará unas preguntas.</li>
+          <li>A la derecha verá su necesidad y la precotización, línea por línea.</li>
+        </ol>
+        <div class="btns"><button id="btnEjemplo" class="prim">Ver un ejemplo sin voz</button><button id="btnReiniciar">Reiniciar</button></div>
+        <div class="pie">El ejemplo reproduce una conversación de reposición en una finca de Olancho.</div>
+      </div>
+    </div>
+    <div class="card" id="cardCliente">
+      <h2>Cliente</h2>
+      <dl class="kv" id="kvCliente"></dl>
+    </div>
+    <div class="card" id="cardConv" style="display:none">
+      <h2>Conversación del ejemplo</h2>
+      <div class="log" id="log"></div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card">
+      <h2>Su necesidad</h2>
+      <dl class="kv" id="kvNec"></dl>
+      <div class="reco" id="reco"></div>
+      <div class="supu" id="supu"></div>
+    </div>
+    <div class="card">
+      <h2>Precotización <span class="btns"><button id="btnCopiar">Copiar resumen</button><button id="btnPdf">Descargar PDF</button></span></h2>
+      <table>
+        <thead><tr><th>#</th><th>Producto</th><th></th><th class="n">Cant.</th><th class="n">Precio de lista</th><th class="n">Total de lista</th></tr></thead>
+        <tbody id="lineas"><tr><td colspan="6" class="vacia">La precotización aparecerá aquí a medida que converse con el asesor.</td></tr></tbody>
+      </table>
+      <div class="tot" id="tot" style="display:none">
+        <span class="l">Total de lista</span><span id="tLista"></span>
+        <span class="l">Descuento (<span id="tPct">25</span> %)</span><span class="desc" id="tDesc"></span>
+        <span class="l"><b>Total con descuento, sin ISV</b></span><span class="fin" id="tNeto"></span>
+        <span class="l">ISV (15 %)</span><span id="tIsv"></span>
+        <span class="l">Total con ISV</span><span id="tTotal"></span>
+      </div>
+      <div class="estado" id="estado"></div>
+      <div class="pie">Precios en lempiras. Existencia, cotización formal y condiciones finales las confirma un asesor de BOMOHSA. Garantía de un año contra defectos de fábrica. Crédito a 30 días solo para clientes con crédito aprobado.</div>
+    </div>
+  </div>
+</main>
+
+<elevenlabs-convai agent-id="agent_6701m9v6zhw9eara3wx09ap52fcg"></elevenlabs-convai>
+<script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
+<script>
+(function(){
+  var ISV = 0.15;
+  var st = {cliente:{}, nec:{}, lineas:[], pct:25, cierre:null};
+  var CAMPOS_CLI = [['nombre','Nombre'],['telefono','Teléfono / WhatsApp'],['empresa','Empresa'],['es_cliente','¿Ya es cliente?'],['tipo_cliente','Tipo de cliente']];
+  var CAMPOS_NEC = [['mision','Misión de compra'],['uso','Uso del agua'],['caudal_gpm','Caudal (gpm)'],['ademe_pulg','Ademe (pulg.)'],['profundidad_m','Profundidad (m)'],['nivel_dinamico_m','Nivel dinámico (m)'],['colocacion_m','Bomba a (m)'],['destino','Destino del agua'],['presion_psi','Presión (psi)'],['energia','Energía'],['equipo_anterior','Equipo anterior'],['carga_total_ft','Carga total (pies)'],['potencia_hp','Potencia (HP)']];
+  var ETQ = {instalacion_nueva:'Instalación nueva',reposicion:'Reposición',ampliacion:'Ampliación',mejora:'Mejora',si:'Sí',no:'No',no_sabe:'No sabe',usuario_final:'Usuario final',perforador_instalador:'Perforador o instalador',empresa:'Empresa',otro:'Otro',cotizacion_formal:'Cotización formal',instalacion:'Instalación',visita_tecnica:'Visita técnica',especialista:'Especialista de pozo',escalamiento:'Pasa a un asesor',contado:'Contado, transferencia o tarjeta',credito_30_dias_por_validar:'Crédito a 30 días (por validar)'};
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function L(n){return 'L '+Number(n||0).toLocaleString('es-HN',{minimumFractionDigits:2,maximumFractionDigits:2});}
+  function r2(n){return Math.round(n*100)/100;}
+  function etq(v){return ETQ[v]||v;}
+  function pintaKV(id, campos, obj, nuevos){
+    var h='';
+    campos.forEach(function(c){var v=obj[c[0]];var tiene=v!==undefined&&v!==null&&v!=='';
+      h+='<dt>'+c[1]+'</dt><dd class="'+(tiene?'':'vacio')+(nuevos&&nuevos[c[0]]?' nuevo':'')+'">'+(tiene?esc(etq(v)):'—')+'</dd>';});
+    document.getElementById(id).innerHTML=h;
+  }
+  function totales(){
+    var lista=r2(st.lineas.reduce(function(a,l){return a+l.cantidad*l.precio_lista;},0));
+    var desc=r2(lista*st.pct/100), neto=r2(lista-desc), isv=r2(neto*ISV);
+    return {lista:lista,desc:desc,neto:neto,isv:isv,total:r2(neto+isv)};
+  }
+  function textoTot(){var t=totales();
+    return 'Total de lista '+L(t.lista)+'; descuento '+st.pct+' % '+L(t.desc)+'; total con descuento '+L(t.neto)+' más ISV ('+L(t.total)+' con ISV). Líneas en pantalla: '+st.lineas.length+'.';}
+  function pintaLineas(nuevoCod){
+    var tb=document.getElementById('lineas');
+    if(!st.lineas.length){tb.innerHTML='<tr><td colspan="6" class="vacia">La precotización aparecerá aquí a medida que converse con el asesor.</td></tr>';document.getElementById('tot').style.display='none';return;}
+    tb.innerHTML=st.lineas.map(function(l,i){return '<tr class="'+(l.codigo===nuevoCod?'nuevo':'')+'"><td>'+(i+1)+'</td><td>'+esc(l.descripcion)+'<span class="cod">'+esc(l.codigo)+'</span>'+(l.motivo?'<span class="motivo">'+esc(l.motivo)+'</span>':'')+'</td><td><span class="tag '+esc(l.tipo)+'">'+(l.tipo==='principal'?'Principal':'Complemento')+'</span></td><td class="n">'+esc(l.cantidad)+' '+esc(l.unidad||'')+'</td><td class="n">'+L(l.precio_lista)+'</td><td class="n">'+L(r2(l.cantidad*l.precio_lista))+'</td></tr>';}).join('');
+    var t=totales();
+    document.getElementById('tot').style.display='grid';
+    document.getElementById('tPct').textContent=st.pct;
+    document.getElementById('tLista').textContent=L(t.lista);
+    document.getElementById('tDesc').textContent='− '+L(t.desc);
+    document.getElementById('tNeto').textContent=L(t.neto);
+    document.getElementById('tIsv').textContent=L(t.isv);
+    document.getElementById('tTotal').textContent=L(t.total);
+  }
+  function pintaNec(nuevos){
+    pintaKV('kvNec',CAMPOS_NEC,st.nec,nuevos);
+    var r=document.getElementById('reco'); if(st.nec.recomendacion){r.style.display='block';r.textContent=st.nec.recomendacion;}else r.style.display='none';
+    var s=document.getElementById('supu'); if(st.nec.supuestos){s.style.display='block';s.textContent='Por confirmar: '+st.nec.supuestos;}else s.style.display='none';
+  }
+  function pintaEstado(){
+    var e=document.getElementById('estado'), c=st.cierre; if(!c){e.style.display='none';return;}
+    e.style.display='block';
+    e.innerHTML='<div>Siguiente paso: <span class="pill">'+esc(etq(c.siguiente_paso))+'</span></div>'+
+      (c.forma_pago?'<div>Forma de pago: <b>'+esc(etq(c.forma_pago))+'</b></div>':'')+
+      (c.revisar_30?'<div>El asesor revisará si aplica el <b>30 %</b> por volumen de compra (L 1 millón o más en 12 meses).</div>':'')+
+      (c.pendientes_asesor?'<div>Lo confirma el asesor: '+esc(c.pendientes_asesor)+'</div>':'')+
+      (c.alertas?'<div class="alerta">Notas: '+esc(c.alertas)+'</div>':'')+
+      '<div style="margin-top:6px">Un asesor de BOMOHSA lo contacta en máximo dos horas hábiles.</div>';
+  }
+  function marcaNuevos(obj){var n={};Object.keys(obj||{}).forEach(function(k){n[k]=1;});return n;}
+  var tools = {
+    registrar_cliente:function(p){p=p||{};Object.keys(p).forEach(function(k){if(p[k]!==''&&p[k]!=null)st.cliente[k]=p[k];});pintaKV('kvCliente',CAMPOS_CLI,st.cliente,marcaNuevos(p));return 'ok';},
+    registrar_necesidad:function(p){p=p||{};Object.keys(p).forEach(function(k){if(p[k]!==''&&p[k]!=null)st.nec[k]=p[k];});pintaNec(marcaNuevos(p));return 'ok';},
+    agregar_linea:function(p){p=p||{};var cant=Number(p.cantidad)||1, pr=Number(p.precio_lista)||0;
+      var l=st.lineas.filter(function(x){return x.codigo===String(p.codigo);})[0];
+      if(l){l.cantidad=cant;l.precio_lista=pr;l.descripcion=p.descripcion||l.descripcion;l.motivo=p.motivo||l.motivo;}
+      else st.lineas.push({codigo:String(p.codigo||''),descripcion:p.descripcion||'',cantidad:cant,unidad:p.unidad||'',precio_lista:pr,tipo:p.tipo==='principal'?'principal':'complemento',motivo:p.motivo||''});
+      pintaLineas(String(p.codigo||''));return 'Agregado. '+textoTot();},
+    quitar_linea:function(p){var c=String((p||{}).codigo||'');st.lineas=st.lineas.filter(function(x){return x.codigo!==c;});pintaLineas();return 'Quitado. '+textoTot();},
+    cerrar_precotizacion:function(p){st.cierre=p||{};pintaEstado();return 'Precotización cerrada. '+textoTot();}
+  };
+  window.BOMOHSA_TOOLS = tools;
+  // Conexión con el widget de ElevenLabs: las herramientas de cliente llenan la pantalla
+  var w=document.querySelector('elevenlabs-convai');
+  w.addEventListener('elevenlabs-convai:call',function(ev){
+    try{var cfg=ev.detail&&ev.detail.config; if(cfg){cfg.clientTools=cfg.clientTools||{}; Object.keys(tools).forEach(function(k){cfg.clientTools[k]=tools[k];});}}catch(e){}
+  });
+  function reiniciar(){st={cliente:{},nec:{},lineas:[],pct:25,cierre:null};pintaKV('kvCliente',CAMPOS_CLI,st.cliente);pintaNec();pintaLineas();pintaEstado();document.getElementById('log').innerHTML='';document.getElementById('cardConv').style.display='none';}
+  document.getElementById('btnReiniciar').onclick=function(){parar();reiniciar();};
+  document.getElementById('btnPdf').onclick=function(){window.print();};
+  document.getElementById('btnCopiar').onclick=function(){
+    var t=totales(), c=st.cliente, n=st.nec;
+    var txt='Precotización BOMOHSA (demo)\nCliente: '+(c.nombre||'')+' · '+(c.telefono||'')+'\nMisión: '+etq(n.mision||'')+' · '+(n.uso||'')+'\n'+(n.recomendacion?('Recomendación: '+n.recomendacion+'\n'):'')+
+      st.lineas.map(function(l,i){return (i+1)+'. '+l.descripcion+' ['+l.codigo+'] · '+l.cantidad+' '+(l.unidad||'')+' × '+L(l.precio_lista)+' = '+L(r2(l.cantidad*l.precio_lista));}).join('\n')+
+      '\nTotal de lista '+L(t.lista)+' · descuento '+st.pct+' % '+L(t.desc)+' · total con descuento '+L(t.neto)+' + ISV '+L(t.isv)+' = '+L(t.total);
+    if(navigator.clipboard)navigator.clipboard.writeText(txt);this.textContent='Copiado';var b=this;setTimeout(function(){b.textContent='Copiar resumen';},1500);
+  };
+  // Ejemplo sin voz (respaldo para la demostración): conversación 01, reposición en finca de Olancho
+  var GUION=[
+    ['a','Buen día, bienvenido a BOMOHSA. Soy el asistente virtual de la empresa y le ayudo a encontrar la solución para su pozo. ¿Con quién tengo el gusto?'],
+    ['c','Con Gloria Mejía. Ocupo nada más una bomba sumergible Franklin de uno y medio caballos; tengo dos días sin agua.'],
+    ['a','Mucho gusto, doña Gloria; vamos a resolverlo rápido. ¿Me deja un teléfono o WhatsApp para el seguimiento?'],
+    ['c','El 9800-0001. Es primera vez que les compro.'],
+    ['t','registrar_cliente',{nombre:'Gloria Mejía (dato de demo)',telefono:'9800-0001 (dato de demo)',es_cliente:'no',tipo_cliente:'usuario_final'}],
+    ['a','Gracias. Con gusto le ayudo con la bomba; para asegurarme de que le sirve, ¿es un pozo nuevo o tiene un equipo que dejó de funcionar?'],
+    ['c','Tenía uno que se paró, ya tenía seis años. El técnico dice que el motor está quemado.'],
+    ['t','registrar_necesidad',{mision:'reposicion',uso:'Casa de 5 personas y 10 vacas, finca en Olancho'}],
+    ['a','Entiendo. ¿Qué dice la placa del motor: marca, caballos y voltaje?'],
+    ['c','Franklin, uno y medio HP, 230 voltios, una fase, y dice 3-wire. La caja de control también es Franklin.'],
+    ['a','Perfecto, es de tres hilos. ¿Su técnico revisó si la bomba, la parte que empuja el agua, gira libre?'],
+    ['c','Sí, la bomba gira bien; lo trabado es el motor.'],
+    ['t','registrar_necesidad',{equipo_anterior:'Motor Franklin 4" 1.5 HP 230 V monofásico 3 hilos, 6 años, quemado; bomba gira libre',ademe_pulg:4,colocacion_m:55,destino:'Tanque elevado de 8 m, a 20 m del pozo',energia:'Monofásica 230 V; tablero a 20 m'}],
+    ['a','Entonces no necesita la bomba completa: con un motor nuevo se vuelve a usar la suya. ¿Qué cree que lo dañó: bajones de luz, una tormenta o falta de agua?'],
+    ['c','Agua nunca le ha faltado. Pero aquí la luz sube y baja, y en invierno caen rayos. No tengo protector.'],
+    ['t','registrar_necesidad',{potencia_hp:1.5,recomendacion:'Su bomba está buena: le corresponde un motor Franklin de 1.5 HP, 230 V, igual al suyo, y protegerlo de los bajones de luz y los rayos, que es lo que más quema motores.',supuestos:'Cable 12 AWG existente en buen estado (lo mide el técnico); caja de control actual por revisar'}],
+    ['a','Le recomiendo el motor Franklin de uno y medio caballos, igual al suyo, de dieciséis mil setecientos cincuenta lempiras de lista. ¿Se lo incluyo?'],
+    ['c','Sí, inclúyalo.'],
+    ['t','agregar_linea',{codigo:'501010200080',descripcion:'Motor sumergible Franklin 4" 1.5 HP 1PH 230 V',cantidad:1,unidad:'unidad',precio_lista:16752.14,tipo:'principal',motivo:'Reemplaza el motor quemado; su bomba se vuelve a usar'}],
+    ['a','¿Le incluyo el protector de voltaje, de tres mil novecientos setenta lempiras? Corta el motor cuando la luz baja o sube.'],
+    ['c','Sí, póngalo.'],
+    ['t','agregar_linea',{codigo:'302030100132',descripcion:'Protector de voltaje digital 230 V 1PH',cantidad:1,unidad:'unidad',precio_lista:3969.55,tipo:'complemento',motivo:'Protege el motor de bajones y subidas de voltaje'}],
+    ['a','¿Le incluyo el pararrayos, de cuatro mil quinientos treinta lempiras? Con los rayos de invierno es lo que más protege su motor.'],
+    ['c','Está bien.'],
+    ['t','agregar_linea',{codigo:'302020000115',descripcion:'Supresor de picos (pararrayos) 1PH 120/240 V',cantidad:1,unidad:'unidad',precio_lista:4527.75,tipo:'complemento',motivo:'Protege motor y caja de control de rayos y picos'}],
+    ['a','¿Le incluyo el kit de empalme nuevo, de trescientos diez lempiras? El empalme siempre va nuevo para que no entre agua.'],
+    ['c','Sí.'],
+    ['t','agregar_linea',{codigo:'703115100075',descripcion:'Kit de empalme sumergible para cable 10 a 14',cantidad:1,unidad:'unidad',precio_lista:308.17,tipo:'complemento',motivo:'Evita filtración de agua en la unión del cable'}],
+    ['a','¿Le incluyo una caja de control nueva de uno y medio caballos, de cuatro mil lempiras? Si su técnico mide la suya y está buena, el asesor la quita.'],
+    ['c','Póngala, mejor.'],
+    ['t','agregar_linea',{codigo:'301010300010',descripcion:'Caja de control Franklin 1.5 HP 230 V',cantidad:1,unidad:'unidad',precio_lista:3999.82,tipo:'complemento',motivo:'Arranque del motor de 3 hilos; se quita si la actual está buena'}],
+    ['t','cerrar_precotizacion',{siguiente_paso:'cotizacion_formal',forma_pago:'contado',pendientes_asesor:'Instalación; medir aislamiento del cable 12 AWG existente; revisar caja de control actual',alertas:'Pozo sin prueba de bombeo: protección contra marcha en seco ofrecida para una siguiente etapa'}],
+    ['a','Listo, doña Gloria: son veintinueve mil quinientos sesenta lempiras de lista; con el veinticinco por ciento de descuento le queda en veintidós mil ciento setenta, más ISV. La garantía es de un año contra defectos de fábrica.'],
+    ['a','Un asesor la contacta al 9800-0001 en máximo dos horas hábiles. Gracias por confiar en BOMOHSA, doña Gloria. Que tenga buen día.']
+  ];
+  var timer=null;
+  function parar(){if(timer){clearTimeout(timer);timer=null;}document.getElementById('btnEjemplo').disabled=false;}
+  document.getElementById('btnEjemplo').onclick=function(){
+    parar();reiniciar();this.disabled=true;document.getElementById('cardConv').style.display='block';
+    var i=0, log=document.getElementById('log');
+    (function paso(){
+      if(i>=GUION.length){parar();return;}
+      var g=GUION[i++];
+      if(g[0]==='t'){tools[g[1]](g[2]);timer=setTimeout(paso,600);return;}
+      var d=document.createElement('div');d.className='msg '+g[0];d.textContent=(g[0]==='a'?'Asesor virtual: ':'Cliente: ')+g[1];log.appendChild(d);log.scrollTop=log.scrollHeight;
+      timer=setTimeout(paso,Math.min(4200,900+g[1].length*28));
+    })();
+  };
+  reiniciar();
+})();
+</script>
+</body>
+</html>
