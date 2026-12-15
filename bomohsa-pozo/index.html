@@ -150,6 +150,7 @@ button:disabled{opacity:.5;cursor:default}
         <span class="l" id="tExL">Exento de ISV* (exoneración agropecuaria, la valida el asesor)</span><span id="tEx"></span>
         <span class="l">ISV (15 % sobre lo gravado)</span><span id="tIsv"></span>
         <span class="l">Total con ISV</span><span id="tTotal"></span>
+        <span class="l" style="color:#8A5A00">Instalación de referencia, no incluida (7 a 12 % de los productos)</span><span id="tInst" style="color:#8A5A00"></span>
       </div>
       <div class="estado" id="estado"></div>
       <div class="pie">Precios en lempiras. Existencia, plazo de entrega, cotización formal y condiciones finales las confirma un asesor de BOMOHSA. Garantía de un año contra defectos de fábrica. Crédito a 30 días solo para clientes con crédito aprobado. Servicios con precio referencial para la demostración.</div>
@@ -188,10 +189,11 @@ button:disabled{opacity:.5;cursor:default}
     var serv=r2(st.lineas.filter(function(l){return l.tipo==='servicio';}).reduce(function(a,l){return a+l.cantidad*l.precio_lista;},0));
     var exLista=r2(st.lineas.filter(function(l){return l.tipo!=='servicio'&&l.exento;}).reduce(function(a,l){return a+l.cantidad*l.precio_lista;},0));
     var desc=r2(lista*st.pct/100), neto=r2(lista-desc+serv), exento=r2(exLista*(1-st.pct/100)), isv=r2((neto-exento)*ISV);
-    return {lista:lista,serv:serv,desc:desc,neto:neto,exento:exento,isv:isv,total:r2(neto+isv)};
+    var prodNeto=r2(lista-desc), instMin=Math.round(prodNeto*0.07/100)*100, instMax=Math.round(prodNeto*0.12/100)*100;
+    return {lista:lista,serv:serv,desc:desc,neto:neto,exento:exento,isv:isv,total:r2(neto+isv),instMin:instMin,instMax:instMax};
   }
   function textoTot(){var t=totales();
-    return 'Productos: lista '+L(t.lista)+', descuento '+st.pct+' % '+L(t.desc)+'; servicios '+L(t.serv)+'; total con descuento '+L(t.neto)+(t.exento?'; de eso, '+L(t.exento)+' van exentos de ISV':'')+'; ISV '+L(t.isv)+'; total con ISV '+L(t.total)+'. Líneas en pantalla: '+st.lineas.length+'.';}
+    return 'Productos: lista '+L(t.lista)+', descuento '+st.pct+' % '+L(t.desc)+'; servicios '+L(t.serv)+'; total con descuento '+L(t.neto)+(t.exento?'; de eso, '+L(t.exento)+' van exentos de ISV':'')+'; ISV '+L(t.isv)+'; total con ISV '+L(t.total)+'. Instalación de referencia (no incluida, 7 a 12 % de los productos con descuento): entre L '+t.instMin.toLocaleString('es-HN')+' y L '+t.instMax.toLocaleString('es-HN')+'. Líneas en pantalla: '+st.lineas.length+'.';}
   function pintaLineas(nuevoCod){
     var tb=document.getElementById('lineas');
     if(!st.lineas.length){tb.innerHTML='<tr><td colspan="6" class="vacia">La precotización aparecerá aquí a medida que converse con el asesor.</td></tr>';document.getElementById('tot').style.display='none';return;}
@@ -206,6 +208,7 @@ button:disabled{opacity:.5;cursor:default}
     document.getElementById('tIsv').textContent=L(t.isv);
     document.getElementById('tEx').textContent=L(t.exento);document.getElementById('tEx').style.display=document.getElementById('tExL').style.display=t.exento?'':'none';
     document.getElementById('tTotal').textContent=L(t.total);
+    document.getElementById('tInst').textContent='L '+t.instMin.toLocaleString('es-HN')+' – L '+t.instMax.toLocaleString('es-HN');
   }
   function pintaNec(nuevos){
     pintaKV('kvNec',CAMPOS_NEC,st.nec,nuevos);
