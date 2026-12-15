@@ -90,6 +90,10 @@ tr.nuevo td{animation:flash 1.6s ease}
 button{font:inherit;font-size:13px;border:1px solid var(--ui);background:#fff;color:var(--ui);border-radius:6px;padding:6px 12px;cursor:pointer}
 button.prim{background:var(--ui);color:#fff}
 button:disabled{opacity:.5;cursor:default}
+.cotHead{position:sticky;top:0;z-index:20;background:#fff;margin:-14px -16px 10px;padding:12px 16px;border-bottom:1px solid var(--line);border-radius:8px 8px 0 0;box-shadow:0 4px 8px -6px rgba(0,0,0,.25)}
+.btns button,#btnReiniciar{transition:background .15s,color .15s,border-color .15s}
+.btns button:hover,.btns button:focus-visible,#btnReiniciar:hover{background:var(--field);color:#fff;border-color:var(--field)}
+
 .log{max-height:300px;overflow:auto;font-size:13px;display:flex;flex-direction:column;gap:6px}
 .msg{padding:6px 10px;border-radius:8px;max-width:92%;line-height:1.35}
 .msg.a{background:var(--soft);align-self:flex-start}
@@ -98,7 +102,7 @@ button:disabled{opacity:.5;cursor:default}
 .inicio ol{padding-left:18px;margin:6px 0}
 .pie{font-size:12px;color:var(--mute);margin-top:6px}
 @media(max-width:900px){main{grid-template-columns:1fr}}
-@media print{.hdr .sub,.banner,.btns,elevenlabs-convai,#cardConv,.modal,.toast{display:none!important}body{background:#fff}main{grid-template-columns:1fr;padding:0}.card{border:none}}
+@media print{.cotHead{position:static;box-shadow:none;border:0}.hdr .sub,.banner,.btns,elevenlabs-convai,#cardConv,.modal,.toast{display:none!important}body{background:#fff}main{grid-template-columns:1fr;padding:0}.card{border:none}}
 </style>
 </head>
 <body>
@@ -139,7 +143,7 @@ button:disabled{opacity:.5;cursor:default}
       <div class="opc" id="opc"></div>
     </div>
     <div class="card">
-      <h2>Precotización <span class="btns"><button id="btnWa">Enviar por WhatsApp</button><button id="btnMail">Enviar por correo</button><button id="btnCopiar">Copiar resumen</button><button id="btnPdf">Descargar PDF</button></span></h2>
+      <h2 class="cotHead">Precotización <span class="btns"><button id="btnWa">Enviar por WhatsApp</button><button id="btnMail">Enviar por correo</button><button id="btnCopiar">Copiar resumen</button><button id="btnPdf">Descargar PDF</button></span></h2>
       <table>
         <thead><tr><th>#</th><th>Producto</th><th></th><th class="n">Cant.</th><th class="n">Precio de lista</th><th class="n">Total de lista</th></tr></thead>
         <tbody id="lineas"><tr><td colspan="6" class="vacia">La precotización aparecerá aquí a medida que converse con el asesor.</td></tr></tbody>
