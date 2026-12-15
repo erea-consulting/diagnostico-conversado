@@ -100,8 +100,9 @@
     out.nec.carga_total_ft = Math.round(elegida.t.ft);
     out.nec.potencia_hp = hp;
     out.nec.recomendacion = 'Para '+uso.split(' · ')[0]+' necesita unos '+Math.round(vol).toLocaleString('es-HN')+' litros al día. Le corresponde la '+B[1].replace(', sin motor','')+(B[5]?'':' con motor Franklin de '+hp+' HP '+(fases===3?'trifásico':'monofásico')+' 230 V')+': '+gpm+' gpm contra '+Math.round(elegida.t.ft)+' pies de carga; cubre el consumo bombeando '+horas+' horas al día.';
-    function add(item,cant,unidad,tipo,motivo){out.lineas.push({codigo:item[0],descripcion:item[1],precio_lista:item[2],cantidad:cant,unidad:unidad,tipo:tipo,motivo:motivo});}
-    add([B[0],B[1],B[4]],1,'unidad','principal','Bomba dimensionada para el caudal y la carga del pozo');
+    function add(item,cant,unidad,tipo,motivo,ex){var l={codigo:item[0],descripcion:item[1],precio_lista:item[2],cantidad:cant,unidad:unidad,tipo:tipo,motivo:motivo};if(ex&&d.exonerado)l.exento_isv=true;out.lineas.push(l);}
+    // Posibles exentos de ISV con exoneración agropecuaria (Acuerdo 017-2017): bomba para bebedero (47), cable antihumedad (106)
+    add([B[0],B[1],B[4]],1,'unidad','principal','Bomba dimensionada para el caudal y la carga del pozo',true);
     if(!B[5]) add(MOTORES[fases][hp],1,'unidad','complemento','Motor que empareja con la bomba');
     if(fases===1){ add(CAJAS[hp],1,'unidad','complemento',B[5]?'Arranque del motor si es de 3 hilos (lo confirma el asesor)':'Arranque y protección del motor monofásico de 3 hilos'); }
     else out.pendientes.push('Arrancador o guardamotor trifásico Clase 10 para '+hp+' HP (no está en el catálogo)');
@@ -111,7 +112,7 @@
     var tabla = CABLE_MAX[fases][hp], cal=null;
     for(var i=0;i<CALIBRES.length;i++){ if(tabla[i]>=cab_ft){cal=CALIBRES[i];break;} }
     if(!cal){out.deriva='El cable requerido supera el calibre 6: requiere revisión técnica.';out.lineas=[];return out;}
-    add(CABLES[cal],cab_ft,'pies','complemento','Calibre '+cal+' AWG para '+cab_ft+' pies (caída de voltaje ≤ 5 %)');
+    add(CABLES[cal],cab_ft,'pies','complemento','Calibre '+cal+' AWG para '+cab_ft+' pies (caída de voltaje ≤ 5 %)',true);
     add(EMPALMES[cal],1,'unidad','complemento','Unión hermética del cable con el motor');
     add(T.check,1,'unidad','complemento','Evita que el agua regrese al pozo');
     add(T.col,Math.ceil(col_m*M_FT/T.col[3]),'tramos','complemento','Columna de '+Math.round(col_m)+' m hasta la bomba');
