@@ -5,18 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>BOMOHSA · Asesor virtual de pozo · Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{--field:#0D5E4B;--acc:#0D8B7D;--ui:#267058;--soft:#E6F2EE;--ink:#1A1A1A;--body:#333;--mute:#666;--line:#DBE4DD;--line2:#C4D1C7;--neg:#B4543A;--alert:#F4A833;--bg:#fff}
+:root{--field:#243a85;--acc:#236276;--ui:#243a85;--soft:#eaf0f8;--ink:#1d1d1b;--body:#2b2b29;--mute:#5c5c5b;--line:#d9e2e5;--line2:#c3d0d6;--neg:#b4543a;--alert:#F4A833;--bg:#fff;--navy:#142839;--electric:#6ae3ed;--steel:#edf2f4}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--body);background:#F6F8F7;font-size:15px}
-.hdr{background:var(--field);color:#fff;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.hdr h1{margin:0;font-size:20px}
-.hdr .sub{font-size:13px;opacity:.85}
-.hdr img{height:26px;background:#fff;border-radius:4px;padding:3px 6px}
-.banner{background:#FFF7E6;border-bottom:1px solid #F1DDB0;color:#6B4E10;font-size:13px;padding:8px 24px}
+body{margin:0;font-family:Barlow,Arial,Helvetica,sans-serif;color:var(--body);background:#f7fafb;font-size:15px}
+.top{background:#fff;border-bottom:1px solid var(--line);padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.top .logo{height:40px}
+.top .cta{background:var(--field);color:#fff;border-radius:999px;padding:8px 16px;font-weight:600;font-size:14px}
+.hdr{background:var(--navy);color:#fff;padding:22px 24px 20px}
+.hdr .eyebrow{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--electric);font-weight:600}
+.hdr .eyebrow:before{content:"";display:inline-block;width:28px;height:2px;background:var(--electric)}
+.hdr h1{margin:6px 0 4px;font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-size:34px;line-height:1.05}
+.hdr .sub{font-size:14px;opacity:.85;max-width:760px}
+.banner{background:#FFF7E6;border-bottom:1px solid #F1DDB0;color:#6B4E10;font-size:13px;padding:8px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.banner img{height:18px}
 main{max-width:1280px;margin:0 auto;padding:18px 24px 120px;display:grid;grid-template-columns:360px 1fr;gap:18px}
-.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px}
-.card h2{margin:0 0 10px;font-size:15px;color:var(--field);text-transform:uppercase;letter-spacing:.04em;display:flex;justify-content:space-between;align-items:center}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:0 1px 2px rgba(20,40,57,.04)}
+.card h2{margin:0 0 10px;font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-size:18px;color:var(--field);text-transform:uppercase;letter-spacing:.04em;display:flex;justify-content:space-between;align-items:center}
 .col{display:flex;flex-direction:column;gap:18px}
 .kv{display:grid;grid-template-columns:130px 1fr;gap:6px 10px;font-size:14px}
 .kv dt{color:var(--mute)}
@@ -53,14 +60,14 @@ tr.nuevo td{animation:flash 1.6s ease}
 .vacia{color:#9AA39E;text-align:center;padding:28px 0}
 .tot{margin-top:10px;display:grid;grid-template-columns:1fr 160px;gap:4px 12px;font-size:14px;justify-items:end}
 .tot .l{justify-self:start;color:var(--mute)}
-.tot .fin{font-size:18px;font-weight:bold;color:var(--field)}
+.tot .fin{font-size:20px;font-weight:700;color:var(--field)}
 .tot .desc{color:var(--neg)}
 .estado{display:none;margin-top:12px;border-top:1px solid var(--line);padding-top:10px;font-size:14px}
 .estado b{color:var(--ink)}
 .pill{display:inline-block;background:var(--field);color:#fff;border-radius:12px;padding:2px 10px;font-size:13px}
 .alerta{color:#8A5A00}
 .btns{display:flex;gap:8px;flex-wrap:wrap}
-button{font:inherit;font-size:13px;border:1px solid var(--ui);background:#fff;color:var(--ui);border-radius:6px;padding:6px 12px;cursor:pointer}
+button{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--ui);background:#fff;color:var(--ui);border-radius:999px;padding:6px 14px;cursor:pointer}
 button.prim{background:var(--ui);color:#fff}
 button:disabled{opacity:.5;cursor:default}
 .log{max-height:300px;overflow:auto;font-size:13px;display:flex;flex-direction:column;gap:6px}
@@ -71,15 +78,20 @@ button:disabled{opacity:.5;cursor:default}
 .inicio ol{padding-left:18px;margin:6px 0}
 .pie{font-size:12px;color:var(--mute);margin-top:6px}
 @media(max-width:900px){main{grid-template-columns:1fr}}
-@media print{.hdr .sub,.banner,.btns,elevenlabs-convai,#cardConv,#cardInicio,#cardCot,.toast{display:none!important}body{background:#fff}main{grid-template-columns:1fr;padding:0}.card{border:none}}
+@media print{.top .cta,.hdr .sub,.banner,.btns,elevenlabs-convai,#cardConv,#cardInicio,#cardCot,.toast{display:none!important}body{background:#fff}main{grid-template-columns:1fr;padding:0}.card{border:none}}
 </style>
 </head>
 <body>
-<div class="hdr">
-  <div><h1>BOMOHSA · Agua para su ganado</h1><div class="sub">Asesor virtual de pozo: converse por voz o por texto; descubre su necesidad, le recomienda la solución completa y arma su precotización en pantalla.</div></div>
-  <img src="../assets/logo-erea.png" alt="EREA Consulting">
+<div class="top">
+  <img class="logo" src="https://www.bomohsa.com/assets/images/bomohsa-official-color.svg" alt="BOMOHSA · Bombas y Motores de Honduras S.A.">
+  <span class="cta">Asesor virtual de pozo</span>
 </div>
-<div class="banner">Demostración preparada por EREA Consulting para BOMOHSA. Precios de lista de referencia (facturación abr–sep 2026) y datos de clientes ficticios. No es una oferta comercial.</div>
+<div class="hdr">
+  <div class="eyebrow">Bombeo para fincas ganaderas</div>
+  <h1>¿Cuánta agua necesita su ganado?</h1>
+  <div class="sub">Converse por voz o por texto con el asesor virtual: descubre su necesidad, le recomienda la solución completa y arma su precotización en pantalla.</div>
+</div>
+<div class="banner"><span>Demostración preparada por EREA Consulting para BOMOHSA. Precios de lista de referencia (facturación abr–sep 2026) y datos de clientes ficticios. No es una oferta comercial.</span><img src="../assets/logo-erea.png" alt="EREA Consulting"></div>
 <main>
   <div class="col">
     <div class="card" id="cardInicio">
