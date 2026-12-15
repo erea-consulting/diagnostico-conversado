@@ -51,6 +51,13 @@ tr.nuevo td{animation:flash 1.6s ease}
 .op .pr{font-size:16px;font-weight:bold;color:var(--field)}
 .op .cap{color:var(--ink)}
 .op .vt{color:var(--mute);font-size:13px;line-height:1.4}
+.conf{margin-top:12px;padding:12px;border:2px solid #F39200;border-radius:8px;background:#FFF6EA;display:none}
+.conf p{margin:0 0 10px;font-size:15px;color:var(--ink);font-weight:bold}
+.conf .b{display:flex;gap:10px;flex-wrap:wrap}
+.btnConf{background:#F39200;color:#fff;border:0;border-radius:999px;padding:10px 18px;font:inherit;font-size:15px;font-weight:bold;cursor:pointer}
+.btnConf:hover{background:#D97F00}
+.btnCambio{background:#fff;color:#B36B00;border:2px solid #F39200;border-radius:999px;padding:8px 16px;font:inherit;font-size:14px;font-weight:bold;cursor:pointer}
+.confOk{margin-top:12px;padding:8px 12px;border-radius:6px;background:#E9F6EC;color:#1E6B34;font-weight:bold;font-size:14px;display:none}
 .tag{font-size:11px;padding:2px 6px;border-radius:10px;white-space:nowrap}
 .tag.principal{background:var(--field);color:#fff}
 .tag.complemento{background:var(--soft);color:var(--field)}
@@ -121,6 +128,8 @@ button:disabled{opacity:.5;cursor:default}
       <h2>Su necesidad</h2>
       <p class="resumen" id="resumen"></p>
       <dl class="kv" id="kvNec"></dl>
+      <div class="conf" id="confNec"><p>¿Esta es su necesidad?</p><div class="b"><button class="btnConf" id="btnConfirmar">Sí, mi necesidad es correcta</button><button class="btnCambio" id="btnCambiar">Quiero cambiar algo</button></div></div>
+      <div class="confOk" id="confOk">✓ Necesidad confirmada por el cliente</div>
       <div class="reco" id="reco"></div>
       <div class="supu" id="supu"></div>
       <div class="deriva" id="deriva"></div>
@@ -240,11 +249,12 @@ button:disabled{opacity:.5;cursor:default}
   function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(tt);tt=setTimeout(function(){t.style.display='none';},4200);}
   function marcaNuevos(obj){var n={};Object.keys(obj||{}).forEach(function(k){n[k]=1;});return n;}
   // Asesores (demostración): cartera de clientes frecuentes y asesor de turno para clientes nuevos
-  var CARTERA = [['inversiones rls','José Guerrero'],['hacienda el encino','José Guerrero'],['agropecuaria','José Guerrero']];
+  // Todo cliente que ya compra en BOMOHSA queda con el mismo asesor regular en la demo, sin importar la sociedad
+  var ASESOR_REGULAR = 'Luis Fernando Rivera';
   var TURNO = {nombre:'Rubén Aguilar', whatsapp:'9800-0010 (dato de demo)'};
   function buscaAsesor(esCli, empresa){
     var e=String(empresa||'').toLowerCase();
-    if(esCli==='si'){ for(var i=0;i<CARTERA.length;i++){ if(e.indexOf(CARTERA[i][0])>=0) return {regular:true,nombre:CARTERA[i][1]}; } }
+    if(esCli==='si' || esCli===true || /^s[ií]/i.test(String(esCli||''))) return {regular:true,nombre:ASESOR_REGULAR};
     return {regular:false,nombre:TURNO.nombre,whatsapp:TURNO.whatsapp};
   }
   function textoAsesor(){var a=st.asesor;
@@ -255,9 +265,31 @@ button:disabled{opacity:.5;cursor:default}
   var PRESOSTATOS=['703110100040','703110100020','703110100080','703110100019'];
   function esListado(c){c=String(c||'');return c.indexOf('6002')===0||c.indexOf('3060301')===0||PRESOSTATOS.indexOf(c)>=0;}
   function aplicaExento(){var si=st.nec.exoneracion_isv==='si';st.lineas.forEach(function(l){if(l.tipo!=='servicio')l.exento=si&&esListado(l.codigo);});}
+  // Confirmación de la necesidad: el botón le escribe al asesor virtual en el chat
+  function enviaAlAgente(txt){
+    try{var w=document.querySelector('elevenlabs-convai'),sr=w&&w.shadowRoot,ta=sr&&sr.querySelector('textarea');
+      if(!ta) return false;
+      Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value').set.call(ta,txt);
+      ta.dispatchEvent(new Event('input',{bubbles:true}));
+      setTimeout(function(){var b=[].slice.call(sr.querySelectorAll('button')).filter(function(x){return (x.getAttribute('aria-label')||'')==='Enviar';})[0];if(b)b.click();},250);
+      return true;}catch(e){return false;}
+  }
+  function pintaConf(){
+    var v=st.necVisible&&!st.necConfirmada&&!st.necCambio;
+    document.getElementById('confNec').style.display=v?'block':'none';
+    document.getElementById('confOk').style.display=(st.necVisible&&st.necConfirmada)?'block':'none';
+  }
+  function confirmarNecesidad(si,simulado){
+    if(si){st.necConfirmada=true;}else{st.necCambio=true;}
+    pintaConf();
+    if(simulado) return;
+    var ok=enviaAlAgente(si?'Sí, mi necesidad es correcta.':'Quiero cambiar algo de mi necesidad.');
+    if(!ok) toast(si?'Necesidad confirmada. Abra la conversación con el asesor para seguir.':'Dígale al asesor en la conversación qué quiere cambiar.');
+    else if(!si) toast('Dígale al asesor qué quiere cambiar.');
+  }
   var tools = {
     mostrar_opciones:function(p){p=p||{};var ops=p.opciones;if(typeof ops==='string'){try{ops=JSON.parse(ops);}catch(e){ops=[];}}ops=ops||[];st.opciones=ops;pintaOpc();var c=document.getElementById('cardOpc');c.scrollIntoView({behavior:'smooth',block:'start'});return 'Opciones mostradas al cliente.';},
-    mostrar_necesidad:function(p){p=p||{};if(p.resumen)st.nec.resumen=p.resumen;st.necVisible=true;pintaNec(marcaNuevos(st.nec));document.getElementById('cardNec').scrollIntoView({behavior:'smooth',block:'start'});return 'Necesidad mostrada al cliente.';},
+    mostrar_necesidad:function(p){p=p||{};if(p.resumen)st.nec.resumen=p.resumen;st.necVisible=true;st.necConfirmada=false;st.necCambio=false;pintaNec(marcaNuevos(st.nec));pintaConf();document.getElementById('cardNec').scrollIntoView({behavior:'smooth',block:'start'});return 'Necesidad mostrada al cliente.';},
     asignar_asesor:function(p){p=p||{};var a=buscaAsesor(p.es_cliente,p.empresa||st.cliente.empresa);st.asesor=a;
       st.cliente.asesor=a.nombre+(a.regular?' (asesor regular)':' (asesor de turno)');pintaKV('kvCliente',CAMPOS_CLI,st.cliente,{asesor:1});pintaEstado();
       return a.regular ? 'Asesor regular: '+a.nombre+'. Dile al cliente que su cotización queda asignada a '+a.nombre+', quien lo contacta en máximo dos horas hábiles.'
@@ -287,7 +319,7 @@ button:disabled{opacity:.5;cursor:default}
       return '<div class="op '+esc(o.tipo||'')+'"><div class="t">'+esc(TIPO_OPC[o.tipo]||o.tipo||'Opción')+'</div><div class="nm">'+esc(o.nombre||'')+'</div><div class="pr">'+pr+'</div><div class="cap">'+esc(o.capacidad||'')+'</div><div class="vt">'+esc(o.ventajas||'')+'</div></div>';
     }).join('');
   }
-  function reiniciar(){st={cliente:{},nec:{},lineas:[],pct:25,cierre:null,notasDyn:[],asesor:null,necVisible:false,opciones:[]};pintaOpc();pintaKV('kvCliente',CAMPOS_CLI,st.cliente);pintaNec();pintaLineas();pintaEstado();pintaNotas();document.getElementById('deriva').style.display='none';document.getElementById('log').innerHTML='';document.getElementById('cardConv').style.display='none';}
+  function reiniciar(){st={cliente:{},nec:{},lineas:[],pct:25,cierre:null,notasDyn:[],asesor:null,necVisible:false,necConfirmada:false,necCambio:false,opciones:[]};pintaOpc();pintaConf();pintaKV('kvCliente',CAMPOS_CLI,st.cliente);pintaNec();pintaLineas();pintaEstado();pintaNotas();document.getElementById('deriva').style.display='none';document.getElementById('log').innerHTML='';document.getElementById('cardConv').style.display='none';}
   document.getElementById('btnReiniciar').onclick=function(){parar();reiniciar();};
   document.getElementById('btnPdf').onclick=function(){window.print();};
   document.getElementById('btnWa').onclick=function(){toast(st.lineas.length?'Demostración: en la versión productiva este botón envía la precotización por WhatsApp al '+(st.cliente.telefono||'cliente')+'. No se envió nada.':'Primero arme una precotización.');};
@@ -324,7 +356,7 @@ button:disabled{opacity:.5;cursor:default}
     ['c','El 9800-0002.'],
     ['t','registrar_cliente',{nombre:DEMO.nombre,telefono:DEMO.telefono,es_cliente:'si',empresa:DEMO.empresa,tipo_cliente:'usuario_final'}],
     ['t','asignar_asesor',{es_cliente:'si',empresa:DEMO.empresa}],
-    ['a','Gracias. Veo que lo atiende José Guerrero; le dejo la cotización a él. ¿Para qué va a usar el agua: ganado, riego u otro uso?'],
+    ['a','Gracias. Veo que lo atiende Luis Fernando Rivera; le dejo la cotización a él. ¿Para qué va a usar el agua: ganado, riego u otro uso?'],
     ['c','Para ganado de leche. Son mil vacas.'],
     ['a','Entendido, mil vacas lecheras: necesitan unos ciento cincuenta mil litros al día, unos ochenta y tres galones por minuto bombeando ocho horas. ¿De qué diámetro es el ademe, el tubo del pozo?'],
     ['c','De 4 pulgadas. El pozo tiene 30 metros; el nivel dinámico no lo sé.'],
@@ -338,8 +370,9 @@ button:disabled{opacity:.5;cursor:default}
     ['c','Lo antes posible, esta semana.'],
     ['t','registrar_necesidad',(function(){var n=JSON.parse(JSON.stringify(P[0][1]));delete n.recomendacion;delete n.carga_total_ft;delete n.potencia_hp;return n;})()],
     ['t','mostrar_necesidad',{resumen:'Agua para 1,000 vacas lecheras (150,000 litros al día) desde un pozo nuevo de 30 m con ademe de 4", hacia un tanque elevado de 10 m a 20 m del pozo, con energía trifásica de 230 V. Lo necesita esta semana.'}],
-    ['a','Queda marcado como prioridad. En pantalla le dejé lo que entendí de su necesidad. ¿Me confirma que está correcto?'],
-    ['c','Sí, correcto.'],
+    ['a','Queda marcado como prioridad. En pantalla le dejé lo que entendí de su necesidad. Confírmela con el botón naranja o dígame qué quiere cambiar.'],
+    ['k'],
+    ['c','Sí, mi necesidad es correcta.'],
     ['t','registrar_necesidad',P[0][1]],
     ['t','mostrar_opciones',{opciones:[
       {tipo:'recomendada',nombre:'Bomba Franklin 60FH5S4 de 60 gpm con motor Franklin de 5 HP trifásico',codigo:'600235300030',precio_lista:63035.34,capacidad:'Hasta unas 1,090 vacas lecheras bombeando 12 h; sus 1,000 vacas se cubren en 11 h (9 % de margen)',ventajas:'A favor: la bomba de 4" de más caudal del catálogo, cubre su hato de hoy. En contra: poco margen si el hato crece.'},
@@ -357,8 +390,10 @@ button:disabled{opacity:.5;cursor:default}
     ['c','Sí, ponlos.'],
     ['p',1+R.lineas.length,P.length],
     ['a','Hecho. Con los servicios son ochenta y ocho mil seiscientos cuarenta lempiras más nueve mil setecientos treinta de ISV: noventa y ocho mil trescientos sesenta en total. El arrancador trifásico, el sello sanitario y la instalación se los cotiza el asesor; como referencia, la instalación anda entre cinco mil quinientos y nueve mil cuatrocientos lempiras. En pantalla tiene las notas de instalación y los botones para descargar el PDF o enviarse la precotización.'],
-    ['a','Le asigno la cotización a su asesor, José Guerrero; él lo contacta al 9800-0002 en máximo dos horas hábiles. Gracias por confiar en BOMOHSA, don Ramón. Que tenga buen día.']
+    ['a','Le asigno la cotización a su asesor, Luis Fernando Rivera; él lo contacta al 9800-0002 en máximo dos horas hábiles. Gracias por confiar en BOMOHSA, don Ramón. Que tenga buen día.']
   ];
+  document.getElementById('btnConfirmar').onclick=function(){confirmarNecesidad(true);};
+  document.getElementById('btnCambiar').onclick=function(){confirmarNecesidad(false);};
   var timer=null;
   function parar(){if(timer){clearTimeout(timer);timer=null;}document.getElementById('btnEjemplo').disabled=false;}
   document.getElementById('btnEjemplo').onclick=function(){
@@ -370,6 +405,7 @@ button:disabled{opacity:.5;cursor:default}
       if(i>=GUION.length){parar();return;}
       var g=GUION[i++];
       if(g[0]==='t'){tools[g[1]](g[2]);timer=setTimeout(paso,600);return;}
+      if(g[0]==='k'){confirmarNecesidad(true,true);timer=setTimeout(paso,700);return;}
       if(g[0]==='p'){cola=P.slice(g[1],g[2]);timer=setTimeout(paso,300);return;}
       var d=document.createElement('div');d.className='msg '+g[0];d.textContent=(g[0]==='a'?'Asesor virtual: ':'Cliente: ')+g[1];log.appendChild(d);log.scrollTop=log.scrollHeight;
       timer=setTimeout(paso,Math.min(4200,900+g[1].length*28));
