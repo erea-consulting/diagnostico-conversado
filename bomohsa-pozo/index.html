@@ -253,18 +253,22 @@ button:disabled{opacity:.5;cursor:default}
     if(!a) return 'Un asesor de BOMOHSA lo contacta en máximo dos horas hábiles.';
     return a.regular ? 'Cotización asignada a su asesor regular, <b>'+esc(a.nombre)+'</b>. Lo contacta en máximo dos horas hábiles.'
       : 'Cotización asignada a <b>'+esc(a.nombre)+'</b>, asesor de ventas de BOMOHSA. Lo llama en los próximos 30 minutos. WhatsApp directo: <b>'+esc(a.whatsapp)+'</b>.';}
+  // Red de seguridad del ISV: con exoneración agropecuaria, la página marca los productos del listado oficial
+  var PRESOSTATOS=['703110100040','703110100020','703110100080','703110100019'];
+  function esListado(c){c=String(c||'');return c.indexOf('6002')===0||c.indexOf('3060301')===0||PRESOSTATOS.indexOf(c)>=0;}
+  function aplicaExento(){var si=st.nec.exoneracion_isv==='si';st.lineas.forEach(function(l){if(l.tipo!=='servicio')l.exento=si&&esListado(l.codigo);});}
   var tools = {
     asignar_asesor:function(p){p=p||{};var a=buscaAsesor(p.es_cliente,p.empresa||st.cliente.empresa);st.asesor=a;
       st.cliente.asesor=a.nombre+(a.regular?' (asesor regular)':' (asesor de turno)');pintaKV('kvCliente',CAMPOS_CLI,st.cliente,{asesor:1});pintaEstado();
       return a.regular ? 'Asesor regular: '+a.nombre+'. Dile al cliente que su cotización queda asignada a '+a.nombre+', quien lo contacta en máximo dos horas hábiles.'
         : 'Sin asesor regular. Asesor asignado: '+a.nombre+', asesor de ventas. Al cerrar, dile que '+a.nombre+' lo llama en los próximos 30 minutos y que, si quiere comunicarse antes, su WhatsApp es el 9800-0010.';},
     registrar_cliente:function(p){p=p||{};Object.keys(p).forEach(function(k){if(p[k]!==''&&p[k]!=null)st.cliente[k]=p[k];});pintaKV('kvCliente',CAMPOS_CLI,st.cliente,marcaNuevos(p));return 'ok';},
-    registrar_necesidad:function(p){p=p||{};Object.keys(p).forEach(function(k){if(p[k]!==''&&p[k]!=null)st.nec[k]=p[k];});pintaNec(marcaNuevos(p));return 'ok';},
+    registrar_necesidad:function(p){p=p||{};Object.keys(p).forEach(function(k){if(p[k]!==''&&p[k]!=null)st.nec[k]=p[k];});pintaNec(marcaNuevos(p));if(p.exoneracion_isv){aplicaExento();pintaLineas();pintaEstado();}return 'ok';},
     agregar_linea:function(p){p=p||{};var cant=Number(p.cantidad)||1, pr=Number(p.precio_lista)||0;
       var l=st.lineas.filter(function(x){return x.codigo===String(p.codigo);})[0];
       if(l){l.cantidad=cant;l.precio_lista=pr;if(p.exento_isv!==undefined)l.exento=p.exento_isv===true||p.exento_isv==='true';l.descripcion=p.descripcion||l.descripcion;l.motivo=p.motivo||l.motivo;}
       else st.lineas.push({codigo:String(p.codigo||''),descripcion:p.descripcion||'',cantidad:cant,unidad:p.unidad||'',precio_lista:pr,tipo:(p.tipo==='principal'||p.tipo==='servicio')?p.tipo:'complemento',motivo:p.motivo||'',exento:p.exento_isv===true||p.exento_isv==='true'});
-      pintaLineas(String(p.codigo||''));pintaNotas();return 'Agregado. '+textoTot();},
+      aplicaExento();pintaLineas(String(p.codigo||''));pintaNotas();return 'Agregado. '+textoTot();},
     quitar_linea:function(p){var c=String((p||{}).codigo||'');st.lineas=st.lineas.filter(function(x){return x.codigo!==c;});pintaLineas();pintaNotas();return 'Quitado. '+textoTot();},
     cerrar_precotizacion:function(p){st.cierre=p||{};pintaEstado();pintaNotas();return 'Precotización cerrada. '+textoTot();}
   };
