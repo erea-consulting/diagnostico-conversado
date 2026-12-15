@@ -42,6 +42,15 @@ th{text-align:left;font-weight:bold;color:var(--mute);border-bottom:2px solid va
 th.n,td.n{text-align:right}
 td{border-bottom:1px solid var(--line);padding:7px 8px;vertical-align:top}
 tr.nuevo td{animation:flash 1.6s ease}
+.opc{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.op{border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--ink)}
+.op.recomendada{border:2px solid var(--field);background:var(--soft)}
+.op .t{font-size:11px;font-weight:bold;text-transform:uppercase;letter-spacing:.04em;color:var(--acc)}
+.op.recomendada .t{color:var(--field)}
+.op .nm{font-weight:bold}
+.op .pr{font-size:16px;font-weight:bold;color:var(--field)}
+.op .cap{color:var(--ink)}
+.op .vt{color:var(--mute);font-size:13px;line-height:1.4}
 .tag{font-size:11px;padding:2px 6px;border-radius:10px;white-space:nowrap}
 .tag.principal{background:var(--field);color:#fff}
 .tag.complemento{background:var(--soft);color:var(--field)}
@@ -115,6 +124,10 @@ button:disabled{opacity:.5;cursor:default}
       <div class="reco" id="reco"></div>
       <div class="supu" id="supu"></div>
       <div class="deriva" id="deriva"></div>
+    </div>
+    <div class="card" id="cardOpc" style="display:none">
+      <h2>Opciones para su pozo</h2>
+      <div class="opc" id="opc"></div>
     </div>
     <div class="card">
       <h2>Precotización <span class="btns"><button id="btnWa">Enviar por WhatsApp</button><button id="btnMail">Enviar por correo</button><button id="btnCopiar">Copiar resumen</button><button id="btnPdf">Descargar PDF</button></span></h2>
@@ -243,6 +256,7 @@ button:disabled{opacity:.5;cursor:default}
   function esListado(c){c=String(c||'');return c.indexOf('6002')===0||c.indexOf('3060301')===0||PRESOSTATOS.indexOf(c)>=0;}
   function aplicaExento(){var si=st.nec.exoneracion_isv==='si';st.lineas.forEach(function(l){if(l.tipo!=='servicio')l.exento=si&&esListado(l.codigo);});}
   var tools = {
+    mostrar_opciones:function(p){p=p||{};var ops=p.opciones;if(typeof ops==='string'){try{ops=JSON.parse(ops);}catch(e){ops=[];}}ops=ops||[];st.opciones=ops;pintaOpc();var c=document.getElementById('cardOpc');c.scrollIntoView({behavior:'smooth',block:'start'});return 'Opciones mostradas al cliente.';},
     mostrar_necesidad:function(p){p=p||{};if(p.resumen)st.nec.resumen=p.resumen;st.necVisible=true;pintaNec(marcaNuevos(st.nec));document.getElementById('cardNec').scrollIntoView({behavior:'smooth',block:'start'});return 'Necesidad mostrada al cliente.';},
     asignar_asesor:function(p){p=p||{};var a=buscaAsesor(p.es_cliente,p.empresa||st.cliente.empresa);st.asesor=a;
       st.cliente.asesor=a.nombre+(a.regular?' (asesor regular)':' (asesor de turno)');pintaKV('kvCliente',CAMPOS_CLI,st.cliente,{asesor:1});pintaEstado();
@@ -264,7 +278,16 @@ button:disabled{opacity:.5;cursor:default}
   w.addEventListener('elevenlabs-convai:call',function(ev){
     try{var cfg=ev.detail&&ev.detail.config; if(cfg){cfg.clientTools=cfg.clientTools||{}; Object.keys(tools).forEach(function(k){cfg.clientTools[k]=tools[k];});}}catch(e){}
   });
-  function reiniciar(){st={cliente:{},nec:{},lineas:[],pct:25,cierre:null,notasDyn:[],asesor:null,necVisible:false};pintaKV('kvCliente',CAMPOS_CLI,st.cliente);pintaNec();pintaLineas();pintaEstado();pintaNotas();document.getElementById('deriva').style.display='none';document.getElementById('log').innerHTML='';document.getElementById('cardConv').style.display='none';}
+  var TIPO_OPC={recomendada:'Recomendada',crecimiento:'Para crecer',economica:'Económica'};
+  function pintaOpc(){
+    var ops=st.opciones||[],c=document.getElementById('cardOpc'),el=document.getElementById('opc');
+    c.style.display=ops.length?'block':'none';
+    el.innerHTML=ops.map(function(o){
+      var pr=(+o.precio_lista>0)?'L '+(+o.precio_lista).toLocaleString('es-HN',{minimumFractionDigits:2,maximumFractionDigits:2})+' <span style="font-size:12px;font-weight:normal;color:var(--mute)">de lista</span>':'<span style="font-size:13px;font-weight:normal;color:var(--mute)">La cotiza el especialista</span>';
+      return '<div class="op '+esc(o.tipo||'')+'"><div class="t">'+esc(TIPO_OPC[o.tipo]||o.tipo||'Opción')+'</div><div class="nm">'+esc(o.nombre||'')+'</div><div class="pr">'+pr+'</div><div class="cap">'+esc(o.capacidad||'')+'</div><div class="vt">'+esc(o.ventajas||'')+'</div></div>';
+    }).join('');
+  }
+  function reiniciar(){st={cliente:{},nec:{},lineas:[],pct:25,cierre:null,notasDyn:[],asesor:null,necVisible:false,opciones:[]};pintaOpc();pintaKV('kvCliente',CAMPOS_CLI,st.cliente);pintaNec();pintaLineas();pintaEstado();pintaNotas();document.getElementById('deriva').style.display='none';document.getElementById('log').innerHTML='';document.getElementById('cardConv').style.display='none';}
   document.getElementById('btnReiniciar').onclick=function(){parar();reiniciar();};
   document.getElementById('btnPdf').onclick=function(){window.print();};
   document.getElementById('btnWa').onclick=function(){toast(st.lineas.length?'Demostración: en la versión productiva este botón envía la precotización por WhatsApp al '+(st.cliente.telefono||'cliente')+'. No se envió nada.':'Primero arme una precotización.');};
@@ -317,9 +340,14 @@ button:disabled{opacity:.5;cursor:default}
     ['t','mostrar_necesidad',{resumen:'Agua para 1,000 vacas lecheras (150,000 litros al día) desde un pozo nuevo de 30 m con ademe de 4", hacia un tanque elevado de 10 m a 20 m del pozo, con energía trifásica de 230 V. Lo necesita esta semana.'}],
     ['a','Queda marcado como prioridad. En pantalla le dejé lo que entendí de su necesidad. ¿Me confirma que está correcto?'],
     ['c','Sí, correcto.'],
-    ['a','Perfecto. Para sus mil vacas le corresponde una bomba Franklin de sesenta galones por minuto y cinco caballos, con motor trifásico: cubre el consumo bombeando once horas. ¿Se la incluyo en la cotización?'],
     ['t','registrar_necesidad',P[0][1]],
-    ['c','Sí, inclúyela.'],
+    ['t','mostrar_opciones',{opciones:[
+      {tipo:'recomendada',nombre:'Bomba Franklin 60FH5S4 de 60 gpm con motor Franklin de 5 HP trifásico',codigo:'600235300030',precio_lista:63035.34,capacidad:'Hasta unas 1,090 vacas lecheras bombeando 12 h; sus 1,000 vacas se cubren en 11 h (9 % de margen)',ventajas:'A favor: la bomba de 4" de más caudal del catálogo, cubre su hato de hoy. En contra: poco margen si el hato crece.'},
+      {tipo:'crecimiento',nombre:'Segundo pozo con el mismo equipo (60 gpm y 5 HP)',codigo:'600235300030',precio_lista:63035.34,capacidad:'Hasta unas 2,180 vacas lecheras entre los dos pozos; cada uno bombea unas 6 h para su hato de hoy',ventajas:'A favor: duplica la capacidad y le deja respaldo si un equipo falla. En contra: requiere perforar otro pozo; la perforación la cotiza el especialista.'}
+    ]}],
+    ['a','Perfecto. Le dejé dos opciones en pantalla. La recomendada es una bomba Franklin de sesenta galones por minuto y cinco caballos: le aguanta hasta unas mil noventa vacas lecheras, así que sus mil quedan cubiertas con poco margen. Si piensa crecer, la opción es un segundo pozo con el mismo equipo, que le da para unas dos mil ciento ochenta vacas y respaldo si un equipo falla. ¿Piensa aumentar el hato en los próximos años?'],
+    ['c','Por ahora no, me quedo con la recomendada.'],
+    ['a','Muy bien, le incluyo la bomba de sesenta galones en la cotización.'],
     ['p',1,2],
     ['a','Para dejar su pozo funcionando completo necesita además el motor, el protector de voltaje, el pararrayos, ciento cuarenta pies de cable, el empalme, la válvula check, la tubería y el flotador del tanque. ¿Se lo incluyo todo en la cotización?'],
     ['c','Sí, inclúyeme todo lo que necesito para la solución.'],
