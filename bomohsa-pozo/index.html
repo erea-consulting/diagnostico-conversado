@@ -301,6 +301,9 @@ button:disabled{opacity:.5;cursor:default}
       if(l){l.cantidad=cant;l.precio_lista=pr;if(p.exento_isv!==undefined)l.exento=p.exento_isv===true||p.exento_isv==='true';l.descripcion=p.descripcion||l.descripcion;l.motivo=p.motivo||l.motivo;}
       else st.lineas.push({codigo:String(p.codigo||''),descripcion:p.descripcion||'',cantidad:cant,unidad:p.unidad||'',precio_lista:pr,tipo:(p.tipo==='principal'||p.tipo==='servicio')?p.tipo:'complemento',motivo:p.motivo||'',exento:p.exento_isv===true||p.exento_isv==='true'});
       aplicaExento();pintaLineas(String(p.codigo||''));pintaNotas();return 'Agregado. '+textoTot();},
+    agregar_lineas:function(p){p=p||{};var ls=p.lineas;if(typeof ls==='string'){try{ls=JSON.parse(ls);}catch(e){ls=[];}}ls=ls||[];
+      ls.forEach(function(x){tools.agregar_linea(x);});
+      return 'Agregadas '+ls.length+' líneas. '+textoTot();},
     quitar_linea:function(p){var c=String((p||{}).codigo||'');st.lineas=st.lineas.filter(function(x){return x.codigo!==c;});pintaLineas();pintaNotas();return 'Quitado. '+textoTot();},
     cerrar_precotizacion:function(p){st.cierre=p||{};pintaEstado();pintaNotas();return 'Precotización cerrada. '+textoTot();}
   };
