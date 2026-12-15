@@ -10,13 +10,21 @@
 :root{--field:#243a85;--acc:#236276;--ui:#243a85;--soft:#eaf0f8;--ink:#1d1d1b;--body:#2b2b29;--mute:#5c5c5b;--line:#d9e2e5;--line2:#c3d0d6;--neg:#b4543a;--alert:#F4A833;--bg:#fff}
 *{box-sizing:border-box}
 body{margin:0;font-family:Barlow,Arial,Helvetica,sans-serif;color:var(--body);background:#f7fafb;font-size:15px}
-.hdr{background:var(--field);color:#fff;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.hdr{background:var(--field);color:#fff}
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+.hdr .wrap{padding-top:14px;padding-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.hdr .ayuda{font-size:13px;color:#fff;border-color:rgba(255,255,255,.6);background:transparent}
+.modal{position:fixed;inset:0;background:rgba(20,40,57,.55);display:none;align-items:center;justify-content:center;z-index:60;padding:16px}
+.modal .caja{background:#fff;border-radius:12px;max-width:440px;padding:20px 22px;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.modal h2{margin:0 0 8px;font-size:17px;color:var(--field)}
+.modal p{margin:0 0 10px;font-size:14px;line-height:1.45}
+.resumen{margin:0 0 10px;font-size:15px;color:var(--ink);line-height:1.45}
 .hdr h1{margin:0;font-size:20px}
 .hdr .sub{font-size:13px;opacity:.85}
 .hdr .marca{display:flex;align-items:center;gap:14px}
 .hdr .logo{height:40px;background:#fff;border-radius:6px;padding:4px 8px}
 .hdr .erea{height:26px;background:#fff;border-radius:4px;padding:3px 6px}
-.banner{background:#FFF7E6;border-bottom:1px solid #F1DDB0;color:#6B4E10;font-size:13px;padding:8px 24px}
+.banner{background:#FFF7E6;border-bottom:1px solid #F1DDB0;color:#6B4E10;font-size:13px;padding:8px 0}
 main{max-width:1280px;margin:0 auto;padding:18px 24px 120px;display:grid;grid-template-columns:360px 1fr;gap:18px}
 .card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px}
 .card h2{margin:0 0 10px;font-size:15px;color:var(--field);text-transform:uppercase;letter-spacing:.04em;display:flex;justify-content:space-between;align-items:center}
@@ -74,31 +82,24 @@ button:disabled{opacity:.5;cursor:default}
 .inicio ol{padding-left:18px;margin:6px 0}
 .pie{font-size:12px;color:var(--mute);margin-top:6px}
 @media(max-width:900px){main{grid-template-columns:1fr}}
-@media print{.hdr .sub,.banner,.btns,elevenlabs-convai,#cardConv,#cardInicio,#cardCot,.toast{display:none!important}body{background:#fff}main{grid-template-columns:1fr;padding:0}.card{border:none}}
+@media print{.hdr .sub,.banner,.btns,elevenlabs-convai,#cardConv,.modal,.toast{display:none!important}body{background:#fff}main{grid-template-columns:1fr;padding:0}.card{border:none}}
 </style>
 </head>
 <body>
-<div class="hdr">
-  <div class="marca"><img class="logo" src="assets/bomohsa-logo.png" alt="BOMOHSA · Bombas y Motores de Honduras S.A."><div><h1>Asesor virtual de pozo</h1><div class="sub">Converse por voz o por texto: el asesor descubre su necesidad, le recomienda la solución y arma su precotización en pantalla.</div></div></div>
-  <img class="erea" src="../assets/logo-erea.png" alt="EREA Consulting">
-</div>
-<div class="banner">Demostración preparada por EREA Consulting para BOMOHSA. Precios de lista de referencia (facturación abr–sep 2026) y datos de clientes ficticios. No es una oferta comercial.</div>
+<div class="hdr"><div class="wrap">
+  <div class="marca"><img class="logo" src="assets/bomohsa-logo.png" alt="BOMOHSA · Bombas y Motores de Honduras S.A."><div><h1>Asesor Virtual</h1><div class="sub">Conversa con nuestro asesor y obtén su cotización.</div></div></div>
+  <div class="btns"><button class="ayuda" id="btnAyuda">Cómo funciona</button><img class="erea" src="../assets/logo-erea.png" alt="EREA Consulting"></div>
+</div></div>
+<div class="banner"><div class="wrap">Demostración preparada por EREA Consulting para BOMOHSA. Precios de lista de referencia (facturación abr–sep 2026) y datos de clientes ficticios. No es una oferta comercial.</div></div>
+<div class="modal" id="modal"><div class="caja">
+  <h2>Cómo funciona</h2>
+  <p>Pulse el asesor virtual (abajo a la derecha) y converse por voz, o elija «Escribir al asesor». Él le hace unas preguntas, le confirma lo que entendió y arma su cotización en pantalla.</p>
+  <div class="btns"><button class="prim" id="btnEntendido">Entendido</button><button id="btnEjemplo">Ver un ejemplo sin voz</button></div>
+</div></div>
 <main>
   <div class="col">
-    <div class="card" id="cardInicio">
-      <h2>Cómo funciona</h2>
-      <div class="inicio">
-        <ol>
-          <li>Pulse el botón del asesor virtual (abajo a la derecha) y permita el micrófono. Si prefiere no usar voz, elija «Escribir al asesor» y converse por texto.</li>
-          <li>Cuéntele qué necesita para su pozo. Él le hará unas preguntas.</li>
-          <li>A la derecha verá su necesidad y la precotización, línea por línea.</li>
-        </ol>
-        <div class="btns"><button id="btnEjemplo" class="prim">Ver un ejemplo sin voz</button><button id="btnReiniciar">Reiniciar</button></div>
-        <div class="pie">El ejemplo reproduce la conversación de una lechería de mil vacas con pozo nuevo.</div>
-      </div>
-    </div>
     <div class="card" id="cardCliente">
-      <h2>Cliente</h2>
+      <h2>Cliente <span class="btns"><button id="btnReiniciar">Reiniciar</button></span></h2>
       <dl class="kv" id="kvCliente"></dl>
     </div>
     <div class="card" id="cardConv" style="display:none">
@@ -107,8 +108,9 @@ button:disabled{opacity:.5;cursor:default}
     </div>
   </div>
   <div class="col">
-    <div class="card">
+    <div class="card" id="cardNec" style="display:none">
       <h2>Su necesidad</h2>
+      <p class="resumen" id="resumen"></p>
       <dl class="kv" id="kvNec"></dl>
       <div class="reco" id="reco"></div>
       <div class="supu" id="supu"></div>
@@ -150,7 +152,7 @@ button:disabled{opacity:.5;cursor:default}
   var ISV = 0.15;
   var st = {cliente:{}, nec:{}, lineas:[], pct:25, cierre:null};
   var CAMPOS_CLI = [['nombre','Nombre'],['telefono','Teléfono / WhatsApp'],['empresa','Empresa'],['es_cliente','¿Ya es cliente?'],['tipo_cliente','Tipo de cliente'],['asesor','Asesor asignado']];
-  var CAMPOS_NEC = [['mision','Misión de compra'],['uso','Uso del agua'],['caudal_gpm','Caudal (gpm)'],['ademe_pulg','Ademe (pulg.)'],['profundidad_m','Profundidad (m)'],['nivel_dinamico_m','Nivel dinámico (m)'],['colocacion_m','Bomba a (m)'],['destino','Destino del agua'],['presion_psi','Presión (psi)'],['energia','Energía'],['equipo_anterior','Equipo anterior'],['carga_total_ft','Carga total (pies)'],['potencia_hp','Potencia (HP)'],['exoneracion_isv','Exoneración ISV agro'],['urgencia','¿Para cuándo?']];
+  var CAMPOS_NEC = [['uso','Uso del agua'],['caudal_gpm','Caudal (gpm)'],['ademe_pulg','Ademe (pulg.)'],['profundidad_m','Profundidad (m)'],['nivel_dinamico_m','Nivel dinámico (m)'],['colocacion_m','Bomba a (m)'],['destino','Destino del agua'],['presion_psi','Presión (psi)'],['energia','Energía'],['equipo_anterior','Equipo anterior'],['carga_total_ft','Carga total (pies)'],['potencia_hp','Potencia (HP)'],['exoneracion_isv','Exoneración ISV agro'],['urgencia','¿Para cuándo?']];
   var ETQ = {instalacion_nueva:'Instalación nueva',reposicion:'Reposición',ampliacion:'Ampliación',mejora:'Mejora',si:'Sí',no:'No',no_sabe:'No sabe (lo revisa el asesor)',usuario_final:'Usuario final',perforador_instalador:'Perforador o instalador',empresa:'Empresa',otro:'Otro',cotizacion_formal:'Cotización formal',instalacion:'Instalación',visita_tecnica:'Visita técnica',especialista:'Especialista de pozo',escalamiento:'Pasa a un asesor',contado:'Contado, transferencia o tarjeta',credito_30_dias_por_validar:'Crédito a 30 días (por validar)'};
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function L(n){return 'L '+Number(n||0).toLocaleString('es-HN',{minimumFractionDigits:2,maximumFractionDigits:2});}
@@ -189,7 +191,9 @@ button:disabled{opacity:.5;cursor:default}
     document.getElementById('tInst').textContent='L '+t.instMin.toLocaleString('es-HN')+' – L '+t.instMax.toLocaleString('es-HN');
   }
   function pintaNec(nuevos){
-    pintaKV('kvNec',CAMPOS_NEC,st.nec,nuevos);
+    document.getElementById('cardNec').style.display=st.necVisible?'block':'none';
+    document.getElementById('resumen').textContent=st.nec.resumen||'';
+    pintaKV('kvNec',CAMPOS_NEC.filter(function(c){var v=st.nec[c[0]];return v!==undefined&&v!==null&&v!=='';}),st.nec,nuevos);
     var r=document.getElementById('reco'); if(st.nec.recomendacion){r.style.display='block';r.textContent=st.nec.recomendacion;}else r.style.display='none';
     var s=document.getElementById('supu'); if(st.nec.supuestos){s.style.display='block';s.textContent='Por confirmar: '+st.nec.supuestos;}else s.style.display='none';
   }
@@ -239,6 +243,7 @@ button:disabled{opacity:.5;cursor:default}
   function esListado(c){c=String(c||'');return c.indexOf('6002')===0||c.indexOf('3060301')===0||PRESOSTATOS.indexOf(c)>=0;}
   function aplicaExento(){var si=st.nec.exoneracion_isv==='si';st.lineas.forEach(function(l){if(l.tipo!=='servicio')l.exento=si&&esListado(l.codigo);});}
   var tools = {
+    mostrar_necesidad:function(p){p=p||{};if(p.resumen)st.nec.resumen=p.resumen;st.necVisible=true;pintaNec(marcaNuevos(st.nec));document.getElementById('cardNec').scrollIntoView({behavior:'smooth',block:'start'});return 'Necesidad mostrada al cliente.';},
     asignar_asesor:function(p){p=p||{};var a=buscaAsesor(p.es_cliente,p.empresa||st.cliente.empresa);st.asesor=a;
       st.cliente.asesor=a.nombre+(a.regular?' (asesor regular)':' (asesor de turno)');pintaKV('kvCliente',CAMPOS_CLI,st.cliente,{asesor:1});pintaEstado();
       return a.regular ? 'Asesor regular: '+a.nombre+'. Dile al cliente que su cotización queda asignada a '+a.nombre+', quien lo contacta en máximo dos horas hábiles.'
@@ -259,7 +264,7 @@ button:disabled{opacity:.5;cursor:default}
   w.addEventListener('elevenlabs-convai:call',function(ev){
     try{var cfg=ev.detail&&ev.detail.config; if(cfg){cfg.clientTools=cfg.clientTools||{}; Object.keys(tools).forEach(function(k){cfg.clientTools[k]=tools[k];});}}catch(e){}
   });
-  function reiniciar(){st={cliente:{},nec:{},lineas:[],pct:25,cierre:null,notasDyn:[],asesor:null};pintaKV('kvCliente',CAMPOS_CLI,st.cliente);pintaNec();pintaLineas();pintaEstado();pintaNotas();document.getElementById('deriva').style.display='none';document.getElementById('log').innerHTML='';document.getElementById('cardConv').style.display='none';}
+  function reiniciar(){st={cliente:{},nec:{},lineas:[],pct:25,cierre:null,notasDyn:[],asesor:null,necVisible:false};pintaKV('kvCliente',CAMPOS_CLI,st.cliente);pintaNec();pintaLineas();pintaEstado();pintaNotas();document.getElementById('deriva').style.display='none';document.getElementById('log').innerHTML='';document.getElementById('cardConv').style.display='none';}
   document.getElementById('btnReiniciar').onclick=function(){parar();reiniciar();};
   document.getElementById('btnPdf').onclick=function(){window.print();};
   document.getElementById('btnWa').onclick=function(){toast(st.lineas.length?'Demostración: en la versión productiva este botón envía la precotización por WhatsApp al '+(st.cliente.telefono||'cliente')+'. No se envió nada.':'Primero arme una precotización.');};
@@ -309,7 +314,10 @@ button:disabled{opacity:.5;cursor:default}
     ['a','¿Para cuándo necesita el equipo?'],
     ['c','Lo antes posible, esta semana.'],
     ['t','registrar_necesidad',(function(){var n=JSON.parse(JSON.stringify(P[0][1]));delete n.recomendacion;delete n.carga_total_ft;delete n.potencia_hp;return n;})()],
-    ['a','Queda marcado como prioridad; existencia y entrega se las confirma el asesor hoy. Para sus mil vacas le corresponde una bomba Franklin de sesenta galones por minuto y cinco caballos, con motor trifásico: cubre el consumo bombeando once horas. ¿Se la incluyo en la cotización?'],
+    ['a','Queda marcado como prioridad; existencia y entrega se las confirma el asesor hoy. Le entendí lo siguiente: necesita agua para mil vacas lecheras, unos ciento cincuenta mil litros al día, desde un pozo nuevo de treinta metros con ademe de cuatro pulgadas, hacia un tanque elevado de diez metros a veinte metros del pozo, con energía trifásica de 230 voltios. ¿Es correcto?'],
+    ['c','Sí, correcto.'],
+    ['t','mostrar_necesidad',{resumen:'Agua para 1,000 vacas lecheras (150,000 litros al día) desde un pozo nuevo de 30 m con ademe de 4", hacia un tanque elevado de 10 m a 20 m del pozo, con energía trifásica de 230 V. Lo necesita esta semana.'}],
+    ['a','Perfecto. Para sus mil vacas le corresponde una bomba Franklin de sesenta galones por minuto y cinco caballos, con motor trifásico: cubre el consumo bombeando once horas. ¿Se la incluyo en la cotización?'],
     ['t','registrar_necesidad',P[0][1]],
     ['c','Sí, inclúyela.'],
     ['p',1,2],
@@ -326,7 +334,7 @@ button:disabled{opacity:.5;cursor:default}
   var timer=null;
   function parar(){if(timer){clearTimeout(timer);timer=null;}document.getElementById('btnEjemplo').disabled=false;}
   document.getElementById('btnEjemplo').onclick=function(){
-    parar();reiniciar();this.disabled=true;document.getElementById('cardConv').style.display='block';
+    cerrarModal();parar();reiniciar();this.disabled=true;document.getElementById('cardConv').style.display='block';
     st.notasDyn=R.notas.slice();
     var i=0, log=document.getElementById('log'), cola=[];
     (function paso(){
@@ -339,6 +347,14 @@ button:disabled{opacity:.5;cursor:default}
       timer=setTimeout(paso,Math.min(4200,900+g[1].length*28));
     })();
   };
+  // Aviso «Cómo funciona»: sale una sola vez; se puede reabrir desde el encabezado
+  var modal=document.getElementById('modal');
+  function cerrarModal(){modal.style.display='none';try{localStorage.setItem('bomohsa_ayuda_vista','1');}catch(e){}}
+  document.getElementById('btnEntendido').onclick=cerrarModal;
+  document.getElementById('btnAyuda').onclick=function(){modal.style.display='flex';};
+  modal.addEventListener('click',function(e){if(e.target===modal)cerrarModal();});
+  var vista=false;try{vista=localStorage.getItem('bomohsa_ayuda_vista')==='1';}catch(e){}
+  if(!vista) modal.style.display='flex';
   reiniciar();
 })();
 </script>
