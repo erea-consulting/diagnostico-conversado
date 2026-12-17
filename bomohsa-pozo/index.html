@@ -426,8 +426,12 @@ button:disabled{opacity:.5;cursor:default}
   modal.addEventListener('click',function(e){if(e.target===modal)cerrarModal();});
   var vista=false;try{vista=localStorage.getItem('bomohsa_ayuda_vista')==='1';}catch(e){}
   if(!vista) modal.style.display='flex';
+  // Puente para la capa del canal (canal.js): estado y funciones de la página
+  window.BOMOHSA_PAGE={getSt:function(){return st;},setSt:function(v){st=v;},totales:totales,L:L,esc:esc,toast:toast,tools:tools,reiniciar:reiniciar,textoTot:textoTot,
+    repintar:function(){pintaOpc();pintaConf();pintaKV('kvCliente',CAMPOS_CLI,st.cliente);pintaNec();pintaLineas();pintaEstado();pintaNotas();}};
   reiniciar();
 })();
 </script>
+<script src="canal.js"></script>
 </body>
 </html>
