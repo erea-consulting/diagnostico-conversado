@@ -30,7 +30,9 @@
     '.chips button{border-radius:16px;font-size:13px;background:#DCF8C6;border-color:#b6dfa0;color:#14452a}',
     '.rolSel{font:inherit;font-size:13px;padding:2px 4px;border:1px solid var(--line2);border-radius:5px;max-width:100%}',
     '.chk{list-style:none;margin:0;padding:0}.chk li{padding:4px 0;font-size:14px;border-bottom:1px solid var(--line)}',
-    '.chk .si{color:#1E6B34;font-weight:bold}.chk .no{color:var(--neg);font-weight:bold}.chk .op{color:var(--mute)}'
+    '.chk .si{color:#1E6B34;font-weight:bold}.chk .no{color:var(--neg);font-weight:bold}.chk .op{color:var(--mute)}',
+    '.asAcc{display:flex;gap:4px;flex-wrap:nowrap}.asAcc button{padding:4px 8px;font-size:12px;white-space:nowrap}','.asTabla td:first-child{min-width:190px}','.cv.ancha .pn{max-width:1120px}',
+    '.asTabla{max-height:46vh;overflow:auto;border:1px solid var(--line);border-radius:8px}'
   ].join('\n');document.head.appendChild(css);
 
   /* ================= 20 · Precio según el cliente y aprobación de descuentos ================= */
@@ -177,7 +179,7 @@
   function abrirWa(){var c=K.cli();if(!c){toast('Identifíquese primero en «Mi cuenta».');K.abrirCuenta();return;}
     if(!K.verificado(c)){K.pintaCodigo(function(){K.cierra('cvCuenta');abrirWa();});return;}
     if(CR)CR.procesa(c);var h=H(),ms=[],sg=sugerido(c),acc=[];
-    (c.avisos||[]).filter(function(a){return !a.omitido;}).slice(0,12).forEach(function(a){var f=a.folio&&c.credito.facturas.filter(function(x){return x.folio===a.folio&&!x.pagada;})[0];
+    (c.avisos||[]).filter(function(a){return !a.omitido;}).slice(0,12).reverse().forEach(function(a){var f=a.folio&&c.credito.facturas.filter(function(x){return x.folio===a.folio&&!x.pagada;})[0];
       ms.push({f:a.fecha,t:a.texto,b:f?[['Pagar '+L(K.saldoF(f)),function(){K.cierra('cvDoc');CR.abrirPago(c,{folios:[f.folio]});}]]:[]});});
     (c.cotizaciones||[]).filter(function(q){return q.vigencia>=h;}).slice(0,2).forEach(function(q){ms.push({f:q.fecha,t:'«Su cotización '+q.folio+' por '+L(q.total)+' está lista. Vale hasta el '+fd(q.vigencia)+'.»',b:[['Ver',function(){K.verCotizacion(q);}],['Comprar',function(){K.cargarLineas(q.lineas,q.pct);K.cierra('cvDoc');K.abrirCompra();}]]});});
     c.pedidos.filter(function(p){return p.estado!=='entregado';}).slice(0,3).forEach(function(p){ms.push({f:p.fecha,t:'«Su pedido '+p.folio+' está: '+K.estadoPed(p)[0]+(p.estimada?'. Fecha estimada: '+fd(p.estimada):'')+'.»',b:[]});});
@@ -222,10 +224,10 @@
   function asesor(){var cs=clientes().filter(function(c){return c.asesor==='Luis Fernando Rivera';}),h=H(),vd=0,nq=0,np=0,sol=[];
     var filas=cs.map(function(c,i){var v=ventaDigital(c),q=(c.cotizaciones||[]).filter(function(x){return x.vigencia>=h;}).length,p=c.pedidos.filter(function(x){return x.estado!=='entregado';}).length,a=actividad(c,1)[0],ven=K.vencidas(c).reduce(function(s,f){return s+K.saldoF(f);},0);vd+=v;nq+=q;np+=p;
       (c.descSolic||[]).forEach(function(x,j){if(x.estado==='pendiente')sol.push([c,x,i,j]);});
-      return '<tr><td><b>'+esc(c.empresa)+'</b><div class="mute">'+esc(c.segmento)+' · '+pctDe(c).pct+' %</div></td><td>'+(a?EV[a.t]+'<div class="mute">'+hora(a.ts)+'</div>':'<span class="mute">Sin actividad en el canal</span>')+'</td><td class="n">'+q+'</td><td class="n">'+p+'</td><td class="n">'+(ven?'<b style="color:var(--neg)">'+L(r2(ven))+'</b>':'—')+'</td><td class="n">'+(v?L(v):'—')+'</td><td><div class="linea"><button class="go" data-as="cot" data-i="'+i+'">Cotizar</button><button data-as="cta" data-i="'+i+'">Ver su cuenta</button><button data-as="dsc" data-i="'+i+'">Descuento</button></div></td></tr>';}).join('');
-    K.abre('cvPanel','<h3 data-asesor="1">Modo asesor · Luis Fernando Rivera <span class="demo">Vista del asesor · datos ficticios</span></h3><div class="sub">El asesor usa el mismo cotizador y ve lo mismo que el cliente hizo por voz, en la web o por WhatsApp. La venta digital de sus clientes suma a su cartera.</div>'+
+      return '<tr><td><b>'+esc(c.empresa)+'</b><div class="mute">'+esc(c.segmento)+' · '+pctDe(c).pct+' %</div></td><td>'+(a?EV[a.t]+'<div class="mute">'+hora(a.ts)+'</div>':'<span class="mute">Sin actividad en el canal</span>')+'</td><td class="n">'+q+'</td><td class="n">'+p+'</td><td class="n">'+(ven?'<b style="color:var(--neg)">'+L(r2(ven))+'</b>':'—')+'</td><td class="n">'+(v?L(v):'—')+'</td><td><div class="asAcc"><button class="go" data-as="cot" data-i="'+i+'">Cotizar</button><button data-as="cta" data-i="'+i+'">Su cuenta</button><button data-as="dsc" data-i="'+i+'">Descuento</button></div></td></tr>';}).join('');
+    $('cvPanel').classList.add('ancha');K.abre('cvPanel','<h3 data-asesor="1">Modo asesor · Luis Fernando Rivera <span class="demo">Vista del asesor · datos ficticios</span></h3><div class="sub">El asesor usa el mismo cotizador y ve lo mismo que el cliente hizo por voz, en la web o por WhatsApp. La venta digital de sus clientes suma a su cartera.</div>'+
       '<div class="kpi"><div><b>'+cs.length+'</b><span>Clientes en cartera</span></div><div><b>'+nq+'</b><span>Cotizaciones vigentes</span></div><div><b>'+np+'</b><span>Pedidos en curso</span></div><div><b>'+L(r2(vd))+'</b><span>Venta digital atribuida a su cartera</span></div></div>'+
-      '<h4>Cartera</h4><div class="scroll"><table><thead><tr><th>Cliente</th><th>Última actividad en el canal</th><th class="n">Cotizaciones</th><th class="n">Pedidos</th><th class="n">Vencido</th><th class="n">Venta digital</th><th></th></tr></thead><tbody>'+filas+'</tbody></table></div>'+
+      '<h4>Cartera</h4><div class="asTabla"><table><thead><tr><th>Cliente</th><th>Última actividad</th><th class="n">Cotiz.</th><th class="n">Pedidos</th><th class="n">Vencido</th><th class="n">Venta digital</th><th></th></tr></thead><tbody>'+filas+'</tbody></table></div>'+
       '<h4>Descuentos fuera de política · vista del gerente de sucursal</h4>'+(sol.length?'<table><tbody>'+sol.map(function(x){return '<tr><td>'+esc(x[0].empresa)+'</td><td>'+esc(x[1].folio)+' · +'+pl(x[1].puntos,'punto','puntos')+'<div class="mute">'+esc(x[1].motivo)+'</div></td><td><div class="linea"><button class="go" data-as="dok" data-i="'+x[2]+'" data-j="'+x[3]+'">Aprobar</button><button data-as="dno" data-i="'+x[2]+'" data-j="'+x[3]+'">Rechazar</button></div></td></tr>';}).join('')+'</tbody></table>':'<p class="mute">Sin solicitudes pendientes.</p>')+
       '<p class="tyc">Atribuir la venta digital a la cartera del asesor es una de las decisiones que debe tomar BOMOHSA; aquí se muestra cómo se vería.</p>');
     [].forEach.call($('cvPanel').querySelectorAll('button[data-as]'),function(b){b.onclick=function(){var a=b.getAttribute('data-as'),c=cs[+b.getAttribute('data-i')],j=+b.getAttribute('data-j');
