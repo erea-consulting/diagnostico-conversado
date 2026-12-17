@@ -51,7 +51,7 @@
         r+=' Condición de precio de este cliente: '+d.det.join('; ')+'. La página ya la aplica: no la cambies ni ofrezcas otra.'+
           (sg?' Pedido sugerido según sus últimas '+sg.n+' compras: '+c.pedidos[0].lineas.map(function(l){return (sg.q[l.codigo]!=null?sg.q[l.codigo]:l.cantidad)+' '+(l.unidad||'')+' de '+l.descripcion;}).join(', ')+'. Puedes ofrecérselo y cargarlo con repetir_pedido y sus ajustes.':'');
         return r;}
-      if(cambio&&typeof r==='string'&&(k==='agregar_linea'||k==='quitar_linea')){var i=r.indexOf('. ');r=(i>0?r.slice(0,i+2):'')+P.textoTot()+' Condición de precio del cliente, ya aplicada: '+pctDe(c).det.join('; ')+'.';}
+      if(cambio&&typeof r==='string'){var i=r.indexOf('Productos: lista');if(i>=0)r=r.slice(0,i)+P.textoTot()+' Condición de precio del cliente, ya aplicada: '+pctDe(c).det.join('; ')+'.';}
       return r;};});
 
   /* ================= 8 · Pedido sugerido según el consumo ================= */

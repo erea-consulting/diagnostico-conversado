@@ -532,7 +532,7 @@
     var lista=!ped&&p.lista?c.listas.filter(function(l){return norm(l.nombre).indexOf(norm(p.lista))>=0;})[0]:null;
     if(!ped&&!lista)return 'No encontré ese pedido o lista.';
     var ls=JSON.parse(JSON.stringify(ped?ped.lineas:lista.lineas));
-    if(p.ajustes&&p.ajustes.length)p.ajustes.forEach(function(a){ls.forEach(function(l){if(l.codigo===a.codigo||norm(l.descripcion).indexOf(norm(a.descripcion||'#'))>=0)l.cantidad=a.cantidad;});});
+    if(p.ajustes&&p.ajustes.length)p.ajustes.forEach(function(a){var d=norm(a.descripcion||a.producto||'');ls.forEach(function(l){if((a.codigo&&l.codigo===a.codigo)||(d&&norm(l.descripcion).indexOf(d)>=0))l.cantidad=Number(a.cantidad)||0;});});
     ls=ls.filter(function(l){return l.cantidad>0;});
     cargarLineas(ls);evento('recompra',{pedido:ped?ped.folio:lista.nombre});
     return 'Cargado en la precotización: '+ls.map(function(l){return l.cantidad+' '+(l.unidad||'')+' de '+l.descripcion;}).join(', ')+'. '+P.textoTot();};
