@@ -42,8 +42,8 @@
   /* ---------- Datos de demostración (ficticios): vienen de cartera.js ---------- */
   var CARTERA=window.BOMOHSA_CARTERA, POL=CARTERA.POLITICA;
   function semilla(){var b=CARTERA.construir({hoy:function(){return new Date();},iso:iso,masDias:masDias,habiles:habiles,r2:r2,linea:linea,ISV:ISV});
-    return {v:2,dia:iso(new Date()),offset:0,seq:b.seq,clientes:b.clientes,reservas:{},eventos:[],sesionCliente:null,verif:null};}
-  var S=lsGet(KEY); if(!S||S.v!==2){S=semilla();lsSet(KEY,S);}
+    return {v:3,dia:iso(new Date()),offset:0,seq:b.seq,clientes:b.clientes,reservas:{},eventos:[],sesionCliente:null,verif:null};}
+  var S=lsGet(KEY); if(!S||S.v!==3){S=semilla();lsSet(KEY,S);}
   // Los datos de demostración no envejecen: si pasaron días desde la última visita, todas las fechas se corren igual
   (function(){var real=iso(new Date());if(S.dia&&S.dia!==real){var n=Math.round((new Date(real+'T12:00:00')-new Date(S.dia+'T12:00:00'))/864e5);
     (function corre(o){if(!o||typeof o!=='object')return;Object.keys(o).forEach(function(k){var v=o[k];if(typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v))o[k]=iso(masDias(new Date(v+'T12:00:00'),n));else if(v&&typeof v==='object')corre(v);});})(S);
