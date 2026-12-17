@@ -35,6 +35,17 @@
   var fCer=tools.cerrar_precotizacion;
   tools.cerrar_precotizacion=function(){var r=fCer.apply(this,arguments),e=actual('cerrada');
     if(e&&typeof r==='string')r+=' Quedó guardada como '+e.id+' en «Mis cotizaciones»: el cliente la puede retomar, comprar o comparar cuando quiera.';return r;};
+  /* Guía de respuesta en las herramientas (hallazgos de las simulaciones del 17-dic-2026) */
+  var fGen=tools.generar_cotizacion_formal;
+  tools.generar_cotizacion_formal=function(){var r=fGen.apply(this,arguments);
+    return r+' Ahora, en este turno y sin terminar la conversación: di el folio en voz y que vale quince días; después haz el traspaso de la Fase 5 (nombre del asesor y, si es nuevo, su WhatsApp) y despídete. No llames a end_call en este turno.';};
+  var fCer2=tools.cerrar_precotizacion;
+  tools.cerrar_precotizacion=function(){var r=fCer2.apply(this,arguments);
+    return r+' Responde en máximo tres frases: el total con ISV redondeado, la forma de pago y la pregunta de la Fase 4b. Lo demás (ISV, notas, PDF, garantía) ya está en pantalla: no lo leas.';};
+  var fLs=tools.agregar_lineas;
+  tools.agregar_lineas=function(p){var r=fLs.apply(this,arguments);
+    if(typeof r==='string'&&p&&p.lineas&&p.lineas.length>=3)r+=' Responde en máximo tres frases: el total con descuento y, en una frase aparte, la siguiente oferta. Deja para después la instalación y lo que no está en catálogo, salvo que el cliente pregunte.';
+    return r;};
   function trasCot(q){var e=actual('cotizada');if(e){e.cot={folio:q.folio,vigencia:q.vigencia};K.guarda();}}
   function trasPedido(p){var e=st().preId&&busca(st().preId);if(e&&e.firma===firma(p.lineas,p.pct||st().pct)){e.estado='comprada';e.ped=p.folio;K.guarda();}
     else{e=actual('comprada');if(e){e.estado='comprada';e.ped=p.folio;K.guarda();}}}
@@ -139,7 +150,7 @@
       if(!e)return 'No encontré esa cotización. Pregúntale la fecha o para qué era.';
       if(p.cargar===true||p.cargar==='true'){K.cierra('cvPanel');retomar(e);return 'Cargué '+e.id+' en pantalla. '+P.textoTot()+(e.estado==='cotizada'||e.estado==='comprada'?' Si cambia algo, queda como una versión nueva.':'');}}
     abrir();
-    return 'Cotizaciones guardadas (las más recientes primero; en pantalla tiene la lista completa): '+es.slice(0,5).map(function(e){return e.id+' del '+fd(e.fecha)+', '+(e.resumen||principal(e))+', total con ISV '+L(e.total)+', '+estadoDe(e)[0].toLowerCase()+(e.cot?' ('+e.cot.folio+')':'');}).join('; ')+
+    return 'Cotizaciones guardadas (las más recientes primero; en pantalla tiene la lista completa): '+es.slice(0,5).map(function(e){return e.id+' del '+fd(e.fecha)+', '+(e.resumen||principal(e))+', total con ISV '+L(e.total)+' (en voz: unos '+Math.round(e.total/10)*10+' lempiras), '+estadoDe(e)[0].toLowerCase()+(e.cot?' ('+e.cot.folio+')':'');}).join('; ')+
       '. Dile cuántas tiene y descríbelas por fecha y para qué eran, sin leer los folios completos. Para retomar una, llama de nuevo con folio y cargar verdadero.';};
 
   /* ---------- datos de demostración: tres casos guardados ---------- */
