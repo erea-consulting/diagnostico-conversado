@@ -35,6 +35,7 @@ window.BOMOHSA_CARTERA=(function(){
 
     var lRep=[linea('306030100060',300),linea('703115100075',4),linea('104030100060',20),linea('101030500030',2)];
     var lDist=[linea('306030100060',500),linea('703115100075',12),linea('104080200350',30),linea('703110100100',6)];
+    function qDist(a,b,c2,d2){return [linea('306030100060',a),linea('703115100075',b),linea('104080200350',c2),linea('703110100100',d2)];}   // semanas con cantidades distintas, para el pedido sugerido
     var totDist=totalDe(lDist).total, totRep=totalDe(lRep).total;
 
     /* C1 · Inversiones RLS: una vencida hace 18 días y una por vencer; paga con algo de demora */
@@ -72,11 +73,11 @@ window.BOMOHSA_CARTERA=(function(){
          equipos:[{equipo:'Bomba Franklin 45 gpm 3 HP con motor trifásico (pozo 1)',instalado:iso(masDias(t,-640)),garantia:iso(masDias(t,-275)),mant:iso(habiles(t,20))}],
          citas:[],promesas:[],solicitudes:[],avisos:[],prefs:{recordatorios:true}},
 
-        {id:'C2',rtn:'05019012345678',telefonos:['99881122'],empresa:'Distribuidora Agrícola del Valle',alias:['distribuidora agricola del valle','agricola del valle'],contacto:'Contacto de demo',segmento:'Distribuidor',asesor:'Luis Fernando Rivera',sucursal:'Comayagua',
+        {id:'C2',rtn:'05019012345678',telefonos:['99881122'],empresa:'Distribuidora Agrícola del Valle',alias:['distribuidora agricola del valle','agricola del valle'],contacto:'Contacto de demo',segmento:'Distribuidor',asesor:'Luis Fernando Rivera',sucursal:'Comayagua',granCliente:true,
          exoneracion:{vence:null},
          credito:{limite:600000,facturas:ordena(f2),pagos:ordenaP(b.pagos),
            notas:[{folio:'NC-DEMO-0031',fecha:iso(masDias(t,-60)),monto:2028.00,motivo:'Devolución de 6 switch flotador',factura:'FAC-DEMO-'+(3000-63*5-2)}]},
-         pedidos:[ped('PED-2612-0127',7,lDist,'credito','Comayagua'),ped('PED-2612-0119',14,lDist,'credito','Comayagua'),ped('PED-2612-0108',21,lDist,'credito','Comayagua'),ped('PED-2611-0097',28,lDist,'credito','Comayagua')],cotizaciones:[],
+         pedidos:[ped('PED-2612-0127',7,lDist,'credito','Comayagua'),ped('PED-2612-0119',14,qDist(450,10,30,4),'credito','Comayagua'),ped('PED-2612-0108',21,qDist(600,14,36,8),'credito','Comayagua'),ped('PED-2611-0097',28,qDist(520,12,28,6),'credito','Comayagua')],cotizaciones:[],
          listas:[{nombre:'Pedido semanal de bodega',lineas:lDist}],equipos:[],citas:[],promesas:[],solicitudes:[],avisos:[],prefs:{recordatorios:true}},
 
         {id:'C3',rtn:'01019008765432',telefonos:['94556677'],empresa:'Servicios de Perforación del Norte',alias:['servicios de perforacion del norte','perforacion del norte'],contacto:'Contacto de demo',segmento:'Perforador o instalador',asesor:'Luis Fernando Rivera',sucursal:'La Ceiba',
