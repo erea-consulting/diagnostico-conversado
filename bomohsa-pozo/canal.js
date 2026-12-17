@@ -337,6 +337,7 @@
       cliente:{nombre:st.cliente.nombre||'',empresa:st.cliente.empresa||(c?c.empresa:''),telefono:st.cliente.telefono||'',rtn:st.cliente.rtn||(c?c.rtn:'')},asesor:(st.asesor&&st.asesor.nombre)||(c?c.asesor:''),resumen:resumenSt(st),
       condiciones:st.cierre&&st.cierre.pendientes_asesor||''};
     if(c){c.cotizaciones.unshift(q);}
+    if(window.BOMOHSA_COTS)window.BOMOHSA_COTS.trasCot(q);
     guarda();evento('cotizacion_formal',{total:t.total});pintaBotonCuenta();
     if(!sinAbrir)verCotizacion(q);
     return q;
@@ -476,7 +477,7 @@
     var eqs=p.lineas.filter(function(l){return l.tipo==='principal'&&/bomba/i.test(l.descripcion);});
     eqs.forEach(function(l){c.equipos.unshift({equipo:l.descripcion,instalado:p.fecha,garantia:iso(masDias(hoy(),gExt?730:365)),mant:mant?iso(habiles(hoy(),80)):null,pedido:p.folio});});
     p.equiposReg=eqs.length;p.mant=mant&&eqs.length?iso(habiles(hoy(),80)):null;
-    c.pedidos.unshift(p);guarda();evento('pedido',{total:p.total,metodo:met,lineas:p.lineas.length,complementos:p.lineas.filter(function(l){return l.tipo!=='principal';}).length});
+    c.pedidos.unshift(p);if(window.BOMOHSA_COTS)window.BOMOHSA_COTS.trasPedido(p);guarda();evento('pedido',{total:p.total,metodo:met,lineas:p.lineas.length,complementos:p.lineas.filter(function(l){return l.tipo!=='principal';}).length});
     st.cierre=st.cierre||{};st.cierre.siguiente_paso='compra_en_linea';st.cierre.pedido=p.folio;P.repintar();guardaSesion();
     cmp.pedido=p;cmp.paso=4;pintaCompra();
   }
